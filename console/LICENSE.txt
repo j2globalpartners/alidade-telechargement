@@ -1,0 +1,79 @@
+LICENCE D'UTILISATION GRATUITE D'ALIDADE
+
+PROJET, À FAIRE VALIDER PAR UN JURISTE AVANT TOUTE DIFFUSION. Les passages entre crochets sont à compléter.
+Ce projet suppose que les droits d'auteur sur Alidade ont été cédés par écrit à J2 Global Partners.
+
+Titulaire : J2 Global Partners, [forme sociale], [siège], [RCS], ci-après « J2GP ».
+Logiciel : Alidade, console d'anticipation des risques d'exécution, sous toutes ses formes (page HTML,
+application installable, application de bureau), dans la version avec laquelle cette licence est fournie.
+Utilisateur : la personne physique ou morale qui installe, ouvre ou utilise le Logiciel.
+
+Article 1. Objet
+La présente licence fixe les conditions dans lesquelles J2GP permet à l'Utilisateur d'utiliser le Logiciel.
+Utiliser le Logiciel vaut acceptation de la présente licence.
+
+Article 2. Gratuité
+Le Logiciel est fourni gratuitement. J2GP peut proposer séparément des services payants (accompagnement,
+paramétrage, formation) ; ils font l'objet d'un contrat distinct.
+
+Article 3. Droits concédés
+J2GP concède à l'Utilisateur, pour le monde entier, sans exclusivité, sans frais et pour la durée des droits
+d'auteur, le droit :
+- d'installer et d'utiliser le Logiciel, y compris dans un cadre professionnel, sur autant de postes que
+  nécessaire au sein de son organisation ;
+- de le copier pour ces installations et pour ses sauvegardes ;
+- de le mettre à disposition des membres de son organisation, y compris sur un serveur interne ou un
+  dossier partagé, sans le mettre à disposition du public.
+
+Article 4. Restrictions
+Sauf accord écrit de J2GP, l'Utilisateur s'interdit :
+- de distribuer, publier, vendre, louer ou prêter le Logiciel à des tiers extérieurs à son organisation, ou de
+  le proposer comme service en ligne à ces tiers ;
+- de modifier, traduire, adapter ou arranger le Logiciel, ou d'en créer une œuvre dérivée ;
+- de le décompiler ou d'en désassembler le code, sauf dans les cas et limites prévus par l'article L122-6-1
+  du code de la propriété intellectuelle (observation du fonctionnement, interopérabilité) ;
+- de retirer ou de modifier les mentions de propriété, de licence et d'attribution qu'il contient ;
+- d'utiliser le nom « Alidade » ou les signes distinctifs de J2GP pour un autre produit ou service.
+
+Article 5. Propriété
+Le Logiciel est protégé par le droit d'auteur. J2GP en reste titulaire ; la présente licence ne transfère
+aucun droit de propriété à l'Utilisateur.
+Le Logiciel contient des composants de tiers, listés avec leurs licences dans le fichier MENTIONS-TIERCES.md
+fourni avec le Logiciel et dans l'écran « À propos et licences ». Chacun reste régi par sa propre licence.
+Rien dans la présente licence ne restreint les droits que ces licences donnent à l'Utilisateur sur ces
+composants.
+
+Article 6. Données
+Le Logiciel traite les fichiers et les saisies de l'Utilisateur sur son poste, sans les transmettre à J2GP.
+Les seuls appels réseau sont ceux que l'Utilisateur déclenche (prévision météorologique, à laquelle ne sont
+envoyées que les coordonnées du site ; dossier partagé qu'il choisit). L'Utilisateur reste responsable de
+ses données, de leur conformité et de leurs sauvegardes.
+
+Article 7. Outil d'aide à la décision
+Le Logiciel propose des constats et des pistes à partir des données fournies et de règles fixes. Il ne
+remplace ni le jugement des personnes compétentes, ni les procédures de sécurité, ni les obligations
+contractuelles et réglementaires de l'Utilisateur. Les décisions prises restent celles de l'Utilisateur.
+
+Article 8. Absence de garantie
+Le Logiciel est fourni « en l'état », sans garantie d'aucune sorte, notamment d'adéquation à un usage
+particulier, d'absence d'erreur ou de fonctionnement ininterrompu, dans la mesure permise par la loi.
+
+Article 9. Responsabilité
+Dans la mesure permise par la loi, J2GP ne pourra être tenue responsable d'aucun dommage indirect, perte
+d'exploitation, perte de données, retard de projet ou préjudice commercial résultant de l'utilisation ou de
+l'impossibilité d'utiliser le Logiciel. [Plafond éventuel à préciser.] Cette limitation ne s'applique ni en cas
+de faute lourde ou dolosive, ni aux dommages corporels.
+
+Article 10. Durée et fin
+La licence vaut tant que l'Utilisateur en respecte les termes. Tout manquement y met fin de plein droit ;
+l'Utilisateur doit alors cesser d'utiliser le Logiciel et en supprimer les copies.
+
+Article 11. Versions suivantes
+J2GP peut faire évoluer la présente licence pour les versions futures du Logiciel. Chaque version reste
+régie par la licence avec laquelle elle a été fournie.
+
+Article 12. Droit applicable
+La présente licence est régie par le droit français. [Tout litige entre professionnels relève des tribunaux
+compétents du ressort du siège de J2GP.]
+
+© 2026 J2 Global Partners. Tous droits réservés.

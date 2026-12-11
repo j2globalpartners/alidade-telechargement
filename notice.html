@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alidade, notice d'utilisation</title>
+<meta name="claude:search" content="Notice d'utilisation d'Alidade, console d'anticipation des risques d'exécution : démarrage, onglets, registres, imports et exports. Page de texte à lire ou imprimer.">
+<link rel="icon" href="images/logo-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d171c);--ink:light-dark(#10242c,#e6eef0);--doux:light-dark(#4a5d65,#a9bac0);--trait:light-dark(#d5dde0,#2c3e47);--acc:light-dark(#0c5a6b,#5cc3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif}
+header{background:#0c5a6b;color:#fff;padding:12px max(5vw,16px)}header a{color:#fff;text-decoration:none;font-weight:800;font-size:19px;display:inline-flex;gap:10px;align-items:center}header img{width:28px;height:28px;background:#fff;border-radius:6px}
+main{max-width:820px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+a{color:var(--acc)}h1{font-size:clamp(28px,4vw,40px);line-height:1.1}h2{margin-top:2em}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--trait);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}pre{white-space:pre-wrap;font:15px/1.6 Inter,system-ui,sans-serif}
+.provisoire{border-left:4px solid #b8893a;background:light-dark(#fbf5ea,#2a2417);padding:14px 18px;border-radius:0 8px 8px 0}
+</style></head><body><header><a href="./"><img src="images/logo-64.png" alt="">Alidade</a></header><main>
+<p><a href="console/#notice">Ouvrir la notice dans la console</a></p><h1>Alidade — notice d'utilisation</h1>
+<p>Alidade lit un planning d'arrêt ou de projet industriel et dit, chaque jour, ce qui risque de mal se passer et ce qu'il faut lever d'abord. Tout se calcule dans votre navigateur : le planning importé n'est envoyé nulle part. L'outil propose, vous décidez.</p>
+<h2>Démarrer</h2>
+<p>À l'ouverture, la page montre un jeu d'exemple fictif : un grand arrêt d'unité d'hydrotraitement. Il sert à découvrir l'outil et disparaît dès que vous importez votre planning.</p>
+<ol>
+<li>Exportez votre planning : fichier XER depuis Primavera P6, fichier XML depuis MS Project, ou directement le fichier .mpp (MS Project 2010 à 365, lecture partielle).</li>
+<li>Cliquez sur « Importer un planning », en haut à droite (dans « Menu » sur un écran étroit), et choisissez le fichier. Vous pouvez aussi le déposer dans le cadre de l'onglet Données.</li>
+<li>Lisez la ligne « Fichier compris à … % » dans l'onglet Données. Elle dit quelle part des activités, des liens et des marges l'outil a su lire. Sous 90 %, regardez les remarques du lecteur juste en dessous. « Exporter le rapport de lecture anonymisé » produit un fichier qui décrit la structure du planning et ce qui n'a pas été compris, sans libellé, code ni nom : relisez-le, puis transmettez-le pour faire corriger le lecteur.</li>
+<li>Ajoutez si possible la mise à jour précédente du planning, dans le même onglet : l'outil montre alors ce qui a bougé.</li>
+<li>Choisissez votre rôle dans la liste en haut de page (dans « Menu » sur un écran étroit). Il range les onglets et filtre les alertes du jour ; il ne retire aucune donnée.</li>
+<li>Saisissez votre nom en tête de la Synthèse. Il signe vos prises en compte et vos modifications, et filtre « Mes actions ».</li>
+<li>Dans l'onglet Données, section « Profil de projet », confirmez le type de projet et écartez les registres que vous ne tiendrez pas : mieux vaut dix registres tenus que trente à moitié vides. À la première ouverture, l'outil propose le profil « Arrêt d'unité », plus court que le profil complet ; aucune ligne déjà saisie n'est masquée par ce choix.</li>
+</ol>
+<p>La Synthèse affiche ce parcours en cinq étapes — importer le planning, dire qui vous êtes, choisir votre rôle, confirmer le profil, tenir un premier registre — et les coche d'elle-même. « Masquer ce parcours » le retire ; il se réaffiche depuis l'onglet Données.</p>
+<p>La section « Premiers pas », en tête de l'onglet Données, donne pour chaque rôle quoi importer, quels registres tenir d'abord et où regarder. Le bouton « Français / English » change la langue de l'interface ; un planning importé n'est jamais traduit.</p>
+<h2>Les onglets</h2>
+<p>Les onglets sont rangés en sept familles, présentées sur une ligne en haut de la page : un clic sur une famille ouvre son sous-menu, un clic sur un onglet l'affiche. La famille de l'onglet affiché est soulignée. Au clavier, les flèches passent d'une famille à l'autre et parcourent le sous-menu ; Échap le referme. Un clic sur un code d'activité, dans n'importe quel onglet, ouvre sa fiche. Le bandeau du haut porte le nom du projet, la date d'état et, quand il y a lieu, des états : planning ancien, lecture seule, stockage partagé, version différente. Les onglets restent visibles quand on descend dans la page ; sur téléphone, ils deviennent une liste déroulante à côté du bouton « Menu ».</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Famille</th>
+<th>Onglet</th>
+<th>Ce qu'on y fait</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pilotage</td>
+<td>Synthèse</td>
+<td>Lire les indicateurs clés (cible, statut, tendance), les causes à traiter aujourd'hui et la liste complète des alertes</td>
+</tr>
+<tr>
+<td>Pilotage</td>
+<td>Santé</td>
+<td>Voir l'état par axe, prendre une photo du projet, exporter le dossier de comité, contrôler la tenue des registres</td>
+</tr>
+<tr>
+<td>Pilotage</td>
+<td>Réunions</td>
+<td>Suivre chaque semaine les réunions de projet et de chantier et leurs actions ; préparer la revue mensuelle (calendrier, pièces, revue PMO, ordre du jour, dossier)</td>
+</tr>
+<tr>
+<td>Pilotage</td>
+<td>Registres</td>
+<td>Tenir risques, hypothèses, décisions, événements à notifier et courrier ; sauvegarder, archiver</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Planning</td>
+<td>Gantt détaillé (une barre par activité, référence, liens), chemin critique, marges, mouvements depuis la mise à jour précédente, chemin vers un jalon intermédiaire</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Performance</td>
+<td>Avancement, SPI, CPI, courbes cumulées</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Ressources</td>
+<td>Charge par métier contre la capacité</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Simulation</td>
+<td>Tester un scénario, simuler la date de fin (P50, P80) avec les risques du registre</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>Jour</td>
+<td>Synthèse du jour par zone (coactivités, levages, livraisons, consignations), vue de J à J+5, météo, brief du matin, retour du soir</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>Terrain</td>
+<td>Un seul écran pour le téléphone : les engagements du vrai jour, « Fait » ou « Non fait », ce qui bloque, et un bouton pour signaler un fait</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>Préparation</td>
+<td>Fronts de travail prêts ou non, contraintes à lever</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>Site</td>
+<td>Entreprises, courbes en S par entreprise, effectif, installations, livraisons</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>EHS</td>
+<td>Activités à risque, coactivités, incidents, visites, accueil sécurité et habilitations, permis, consignations, plans de prévention</td>
+</tr>
+<tr>
+<td>Chantier et sécurité</td>
+<td>Maquette</td>
+<td>Voir l'avancement dans une maquette IFC, ou dans la maquette schématique quand le projet n'en a pas</td>
+</tr>
+<tr>
+<td>Coûts, achats et contrats</td>
+<td>Coûts</td>
+<td>Engagé et dépensé du projet complet, prévus, réels et en prévision ; tableau par mois ; estimation à terminaison, exposition, EMV, trésorerie, temps et finances par fournisseur</td>
+</tr>
+<tr>
+<td>Coûts, achats et contrats</td>
+<td>Achats et interfaces</td>
+<td>Commandes critiques, essais en usine par fournisseur, réserves usine, interfaces entre lots, offres</td>
+</tr>
+<tr>
+<td>Coûts, achats et contrats</td>
+<td>Contrats</td>
+<td>Contrats fournisseurs et leurs articles, événements à notifier aux fournisseurs, réclamations reçues, projets de courrier</td>
+</tr>
+<tr>
+<td>Études et permis</td>
+<td>Études et permis</td>
+<td>Autorisations et permis, contraintes à respecter, actions des revues de conception</td>
+</tr>
+<tr>
+<td>Études et permis</td>
+<td>Documents</td>
+<td>Indices et statuts, bon pour construction, corrections site, bordereaux, observations du contrôle technique (AODEX, CRCT) classées et rattachées à un lot</td>
+</tr>
+<tr>
+<td>Achèvement et remise</td>
+<td>Achèvement</td>
+<td>Jalons par système, réserves, non-conformités, fiches de contrôle, remise à l'exploitant</td>
+</tr>
+<tr>
+<td>Outils</td>
+<td>Assistant</td>
+<td>Poser une question sur le planning (disponible dans Claude seulement)</td>
+</tr>
+<tr>
+<td>Outils</td>
+<td>Données</td>
+<td>Importer, régler les seuils, lire les journaux, premiers pas</td>
+</tr>
+<tr>
+<td>Outils</td>
+<td>Notice</td>
+<td>Cette notice</td>
+</tr>
+</tbody>
+</table></div>
+<h2>Le rythme de travail</h2>
+<p>L'outil suit quatre moments : le matin, le soir, la mise à jour du planning et le comité.</p>
+<h3>Chaque matin</h3>
+<ol>
+<li>Synthèse : lisez « À traiter aujourd'hui », dix causes au plus, la sécurité d'abord, puis « Mes actions ».</li>
+<li>Jour : vérifiez la météo et les restrictions, puis exportez le brief du matin et relisez-le avant de le lire au chantier.</li>
+<li>Jour, section « Engagements et retour du soir » : cochez les activités que vous promettez ; ne promettez que celles dont le front est prêt.</li>
+</ol>
+<h3>Chaque soir</h3>
+<ol>
+<li>Jour, section « Retour du soir » : pour chaque activité promise, indiquez « fait » ou « non fait » avec son motif. Sur le chantier, l'onglet Terrain fait la même chose d'une main, avec deux gros boutons par tâche. Il affiche le vrai jour et prévient quand le planning a deux jours ou plus ; « Signaler un fait » y note une contrainte sur le front ou une observation de sécurité au registre des visites.</li>
+<li>Regardez le taux de tâches tenues et le premier motif : c'est ce motif qu'il faut traiter le lendemain.</li>
+<li>Mettez à jour les registres qui ont bougé dans la journée : permis, visites, réserves, livraisons.</li>
+</ol>
+<h3>À chaque mise à jour du planning</h3>
+<ol>
+<li>Données : importez le nouveau fichier ; l'ancien devient la mise à jour précédente si vous l'ajoutez.</li>
+<li>Planning : regardez les marges qui ont fondu et le chemin critique.</li>
+<li>Coûts : rechargez les lignes de coûts ; la courbe des coûts gagne un point à chaque date d'état.</li>
+<li>Simulation : relancez la simulation de la date de fin.</li>
+</ol>
+<h3>Avant un comité</h3>
+<ol>
+<li>Santé : lisez « Tenue des registres ». Un registre vide ou ancien fausse l'axe qu'il alimente.</li>
+<li>Santé : exportez le dossier de comité, relisez-le, puis prenez la photo du point.</li>
+<li>Registres : exportez la synthèse mensuelle si elle est demandée.</li>
+</ol>
+<h2>Tenir les registres</h2>
+<p>Chaque registre se tient de deux façons : à la main, ligne par ligne, ou par import d'un fichier CSV.</p>
+<ul>
+<li><strong>À la main</strong> : remplissez la ligne de saisie sous le tableau, puis cliquez sur le bouton d'ajout. Les listes et les dates se modifient directement dans le tableau.</li>
+<li><strong>Par import</strong> : « Modèle vide » télécharge un fichier avec les colonnes attendues. Remplissez-le dans votre tableur, enregistrez-le en CSV avec le point-virgule comme séparateur, puis cliquez sur « Importer ».</li>
+<li><strong>Votre fichier n'a pas les colonnes du modèle ?</strong> L'outil le voit et propose une correspondance : pour chaque colonne du registre, la colonne de votre fichier. Corrigez-la, puis « Importer avec cette correspondance ». Elle est mémorisée pour le registre : le prochain fichier de même forme s'importe directement. Cela vaut aussi pour les listes de documents, les corrections site et les punch lists ; les statuts écrits autrement (« IFC », « closed ») y sont reconnus quand c'est possible.</li>
+<li><strong>L'import fusionne, il ne remplace pas.</strong> Les lignes sont reconnues par leur numéro ou leur référence : les lignes connues sont mises à jour, les nouvelles ajoutées, et rien n'est supprimé. Le message donne le nombre de lignes nouvelles, modifiées, inchangées et absentes du fichier.</li>
+<li><strong>Pour repartir de zéro</strong> : « Vider la liste », puis confirmez.</li>
+<li><strong>Registres du gabarit</strong> : Documents, Bordereaux d'envoi, Courrier et Interfaces peuvent lire le MDR, les transmittals, le registre de correspondance et le registre des interfaces du gabarit, en lecture seule. Le registre devient une vue de ce fichier : on corrige à la source, on exporte, on relit. Les statuts IFR, IFA, IFC, AB et IFI (pour information, jamais exécutable) sont reconnus.</li>
+<li>Donnez un numéro ou une référence à chaque ligne. Une ligne sans numéro n'est reconnue à l'import que si elle est strictement identique.</li>
+</ul>
+<p>Pour relier un registre au planning, citez le code de l'activité dans la colonne prévue : un permis, un document, une commande, un risque ou une interface qui cite un code apparaît dans la fiche de cette activité et dans les contrôles.</p>
+<h2>Travailler à plusieurs</h2>
+<p>Les saisies sont gardées dans votre navigateur et, quand la page est ouverte comme Artifact dans Claude, dans un stockage partagé par projet.</p>
+<ul>
+<li><strong>Partager</strong> : le propriétaire de la page la partage depuis son menu « Partager », avec droit de contribution. Sans ce partage, personne d'autre ne peut l'ouvrir.</li>
+<li><strong>Le planning ne se partage pas.</strong> Chacun importe le même fichier ; les registres, eux, sont communs. Deux personnes voient les mêmes données si leur planning porte le même nom de projet.</li>
+<li><strong>Saisies simultanées</strong> : avant d'écrire, la page relit ce que les autres ont saisi et fusionne registre par registre. Un message « Fusionné à … » apparaît dans l'onglet Registres. Si deux personnes modifient le même registre en même temps, leurs lignes sont réunies et le registre est signalé « à relire ».</li>
+<li><strong>Journal des modifications</strong> (onglet Données) : qui a ajouté, modifié ou retiré quelle ligne, et quand. Le nom est celui que chacun a saisi : c'est une trace, pas une preuve.</li>
+<li><strong>Sauvegarde</strong> (onglet Registres) : « Exporter une sauvegarde » produit un fichier qui contient tous les registres, les réglages, les photos et le journal. Faites-le avant chaque comité : un navigateur peut vider son stockage.</li>
+<li><strong>Place disponible</strong> (onglet Registres) : le stockage partagé est limité à 200 Ko par projet. Une jauge montre la part utilisée ; « Exporter l'archive » puis « Retirer ces lignes » sort des registres les lignes closes.</li>
+<li><strong>Lecture seule</strong> (onglet Données) : pour consulter et exporter sans rien modifier, par exemple en comité. Ce n'est pas une protection : chacun peut la retirer.</li>
+<li><strong>Version</strong> : le numéro et la date de la page figurent en pied de page. Si une autre personne écrit dans le même projet avec une version différente, un bandeau le dit : rechargez la page si la vôtre est la plus ancienne.</li>
+<li>Le rôle, le nom, la langue, le thème et la lecture seule sont propres à chaque personne.</li>
+</ul>
+<p><strong>Application installable.</strong> Déposée sur un serveur https de votre société, la console s'installe sur ordinateur et sur téléphone (onglet Données, rubrique « Application ») et fonctionne ensuite sans réseau. Dans ce cas il n'y a pas de stockage partagé : chacun garde ses registres sur son appareil et on les échange par le fichier de sauvegarde. Exportez une sauvegarde avant de désinstaller.</p>
+<h2>Demander un avis à l'équipe</h2>
+<p>L'onglet Assistant propose un « Avis de l'équipe » : jusqu'à quatre métiers, parmi les neuf rôles de la console, lisent l'état du projet chacun avec sa grille et terminent par leurs signaux d'alerte. Le chef de projet conclut par un arbitrage proposé.</p>
+<ul>
+<li><strong>Demander l'avis de l'équipe</strong> (page ouverte dans Claude seulement) : la console transmet à Claude un résumé de l'état du projet — état par axe, risques, quarante alertes au plus, registres vides — et la grille des rôles choisis. L'avis s'affiche par rôle et s'exporte dans les mêmes formats que les synthèses.</li>
+<li><strong>Préparer le dossier pour Claude</strong> (partout) : la console ne transmet rien. Elle produit un texte à coller dans une conversation Claude où le skill industrial-project-team est actif : c'est alors le skill complet qui répond.</li>
+<li>Rien ne part avant votre clic, et le fichier de planning lui-même n'est jamais transmis. Le résumé envoyé se lit sous « Voir le résumé du projet utilisé pour l'avis ».</li>
+<li>Un avis est une proposition rédigée par une IA à partir d'un résumé. Il ne vaut que ce que valent les registres tenus ; sur la sécurité et le contrat, il donne des points à vérifier, pas une conclusion.</li>
+</ul>
+<h2>Contrats fournisseurs</h2>
+<p>L'onglet Contrats aide à tenir les délais de vos contrats fournisseurs. Il ne donne pas d'avis juridique : il travaille sur les articles que vous saisissez ou que vous validez après lecture du contrat, et ses courriers sont des projets à faire valider par votre responsable contrats.</p>
+<ol>
+<li>Enregistrez chaque contrat, puis, dans l'onglet Achats, indiquez le contrat de chaque commande.</li>
+<li>Saisissez ou importez les articles utiles : pour chacun, son sujet (retard, non-conformité, modification, réclamation…), son délai en jours, le point de départ du délai, la forme d'envoi et le destinataire. Laissez le délai vide plutôt que de le deviner.</li>
+<li>Consignez les événements fournisseurs. La console en propose d'elle-même à partir des jalons de commande non tenus et des essais en usine refusés : « Consigner cet événement ».</li>
+<li>Pour chaque événement, la console retrouve le contrat par la commande, propose l'article du même sujet, calcule l'échéance et prépare le « Projet de notification ». Renseignez « Notifié le » après l'envoi.</li>
+<li>
+<p>À réception d'une réclamation, consignez-la avec la date du fait invoqué. La console donne l'échéance de réponse, dit si la réclamation est peut-être tardive, et prépare un accusé de réception avec réserve de droits.</p>
+</li>
+<li>
+<p><strong>« Non contrôlé »</strong> : un événement sans contrat, sans article ou sans délai saisi n'est pas « en règle » ; la console dit qu'elle n'a pas pu contrôler.</p>
+</li>
+<li><strong>« Peut-être tardive »</strong> compare des dates saisies : vérifiez-les avant d'opposer ce moyen.</li>
+<li>La position de fond sur une réclamation s'inscrit dans les avenants et réclamations de l'onglet Coûts, qui portent l'exposition.</li>
+<li>Les projets de courrier sont rédigés en français quelle que soit la langue de l'interface.</li>
+</ol>
+<h2>Qui saisit, qui valide : l'équipe et ses droits</h2>
+<p>Par défaut, chacun peut tout modifier. Dans l'onglet Données, « Équipe et droits » permet d'attribuer à chaque personne une <strong>fonction projet</strong>. Pour chaque registre, la fonction <strong>propose</strong>, <strong>valide</strong> ou <strong>lit</strong>.</p>
+<ol>
+<li>Indiquez votre nom et cliquez sur « Activer, avec moi comme chef de projet ».</li>
+<li>Ajoutez les membres, avec le nom que chacun indique sur son poste, et leur fonction.</li>
+<li>Réglez si besoin les <strong>délégations</strong> : le montant au-delà duquel un avenant ou un tirage sur provision n'est validé que par le chef de projet.</li>
+<li>
+<p>Ajustez les droits d'une fonction, registre par registre, dans « Droits par fonction ». La matrice s'exporte en CSV.</p>
+</li>
+<li>
+<p><strong>Proposer</strong> : la saisie, la modification ou le retrait n'est pas appliqué. Il apparaît sous le registre, dans « À valider », avec le nom de son auteur.</p>
+</li>
+<li><strong>Valider ou refuser</strong> : celui qui en a le droit applique la proposition ou la refuse. Chaque décision est tracée au journal des modifications.</li>
+<li>La Synthèse montre à chacun ce qu'il doit valider et ce qu'il a proposé.</li>
+<li><strong>Exemple</strong> : les superviseurs commissioning proposent les fiches de contrôle, les réserves et les essais ; le commissioning manager les valide ; la réception est proposée par lui et prononcée par le chef de projet.</li>
+<li><strong>Lecture seule</strong> : le PMO, la direction et les entreprises extérieures consultent et exportent tout sans rien modifier. Une personne dont le nom n'est pas dans l'équipe est aussi en lecture.</li>
+<li>Restent réservés au chef de projet : prononcer une réception, libérer une caution ou une retenue, le profil du projet, l'équipe et la restauration d'une sauvegarde.</li>
+<li><strong>Limite</strong> : sans les signatures, l'identité est le nom indiqué sur chaque poste. La console applique les droits ; elle ne vérifie pas qui tape ce nom. Tout le monde peut lire toutes les pages.</li>
+</ol>
+<h2>Disciplines et modèle d'organisation de l'entreprise</h2>
+<p>La <strong>fonction</strong> dit ce qu'une personne peut faire ; la <strong>discipline</strong> dit sur quelles activités (génie civil, tuyauterie, électricité, calorifuge…). Les deux se règlent dans « Équipe et droits », partie « Organisation de l'entreprise ».</p>
+<ol>
+<li>Déclarez les disciplines de l'entreprise, ou partez des disciplines types.</li>
+<li>Choisissez où la discipline se lit dans le planning : code d'activité P6, champ personnalisé MS Project (Texte1…30), colonne « discipline » ou « métier » d'un tableur, niveau de WBS, ressource affectée ou début du code de l'activité. « Proposer la règle d'après le planning » choisit la plus probable.</li>
+<li>Vérifiez la correspondance entre les valeurs lues et les disciplines ; la console indique combien d'activités restent sans discipline.</li>
+<li>
+<p>Dans la liste des membres, indiquez les disciplines de chacun. Case vide : tout le projet.</p>
+</li>
+<li>
+<p>Une personne rattachée à des disciplines ne modifie que les lignes de ses disciplines : celles qui portent une discipline, ou qui citent des activités de ses disciplines. Les autres lignes lui restent en lecture.</p>
+</li>
+<li>Elle <strong>propose</strong> sans valider : une fonction qui couvre tout le projet (chef de chantier, qualité, commissioning…) valide. Les pages entières (avancement terrain, coûts) lui restent en lecture.</li>
+<li>Deux fonctions types servent ce cas : « Ingénieur de discipline » et « Superviseur de discipline ou entreprise de lot ». L'entreprise peut aussi renommer ou masquer une fonction type, et ajouter les siennes.</li>
+<li>« Exporter le modèle d'organisation » écrit un fichier qui reprend disciplines, règle, correspondance, fonctions, droits et seuils. Importé sur un autre projet de l'entreprise, il remplace ces réglages et garde l'équipe.</li>
+<li><strong>Limite</strong> : l'avancement terrain ne se saisit pas encore discipline par discipline ; les fichiers .mpp lus directement ne portent pas les champs personnalisés (passez par l'export XML).</li>
+</ol>
+<h2>Signatures et fichier central : des droits qui tiennent d'un poste à l'autre</h2>
+<p>Avec les <strong>signatures</strong>, chaque poste a une clé gardée par son navigateur. Chaque registre circule avec la signature de la personne qui avait le droit de le valider. Un poste qui reçoit un registre sans signature valable, ou signé par quelqu'un dont la fonction ne le valide pas, le refuse et garde sa version.</p>
+<ol>
+<li>Chaque membre ouvre Données, « Équipe et droits », clique sur « Créer la clé de ce poste » et transmet son <strong>code d'enrôlement</strong> au chef de projet (message, courriel).</li>
+<li>Le chef de projet colle le code dans la ligne du membre. Il compare l'<strong>empreinte</strong> affichée avec celle que le membre lit sur son poste, de vive voix.</li>
+<li>Le chef de projet clique sur « Activer les signatures ». L'équipe est alors signée par lui.</li>
+<li>
+<p>La première fois qu'un poste reçoit l'équipe signée, il ne reprend rien et affiche l'empreinte du chef de projet qui la signe. Comparez-la de vive voix avec la sienne, puis acceptez : l'équipe est adoptée à la synchronisation suivante. Un fichier forgé ne fait donc plus d'un inconnu le chef de projet du poste. Ensuite, seul un chef de projet déjà connu du poste peut changer l'équipe.</p>
+</li>
+<li>
+<p>Une <strong>proposition</strong> est signée par son auteur ; une <strong>décision</strong> (valider, refuser) par qui la prend. Les propositions décidées restent trente jours dans la liste, pour que la décision atteigne tous les postes.</p>
+</li>
+<li>Au-dessus du seuil de <strong>délégation</strong>, une ligne ne passe qu'avec la signature du chef de projet.</li>
+<li>Un nom tapé sur un poste qui n'en détient pas la clé n'ouvre que la lecture.</li>
+<li>Ce qui est refusé apparaît dans « Refusé à la réception », avec le motif, et au journal des imports.</li>
+<li>Si le chef de projet change de poste ou perd sa clé, chaque membre clique sur « Oublier l'équipe acceptée sur ce poste ». Deux chefs de projet dans l'équipe évitent cette situation.</li>
+</ol>
+<p>Le <strong>dossier partagé</strong> réunit les saisies sans serveur. Dans « Dossier partagé et fichier central », choisissez un dossier que toute l'équipe voit (réseau, OneDrive ou SharePoint synchronisé). Chaque poste y dépose un fichier à son nom et lit ceux des autres, toutes les minutes et après chaque saisie.</p>
+<ul>
+<li>Le <strong>fichier central</strong> « alidade-…central.json » est écrit par le poste du chef de projet. Il réunit tout et s'ouvre comme une sauvegarde.</li>
+<li>Le choix d'un dossier demande Chrome ou Edge sur ordinateur, hors de Claude. Ailleurs, « Exporter ma contribution » et « Lire une contribution ou le fichier central » font le même travail à la main.</li>
+<li>Dans Claude, le stockage partagé de la page continue de réunir les saisies ; les signatures s'y appliquent de la même façon. Les deux voies peuvent servir ensemble.</li>
+<li>Le navigateur redemande parfois l'autorisation d'écrire dans le dossier : cliquez sur « Reprendre la synchronisation ».</li>
+<li><strong>Gabarit Énergie v2</strong> : choisissez le dossier Planning du projet ; Alidade y ouvre le sous-dossier Alidade_Synchro et le crée s'il manque. Ces fichiers portent tout l'état du projet en clair, réclamations, avenants et trésorerie compris : réservez le dossier au chef de projet et au contrôle de projet. Un autre dossier reste accepté, avec un avertissement.</li>
+<li><strong>Limites</strong> : la signature ne cache rien, tout le monde lit tout. Les photos et le journal des modifications ne sont pas signés. Une ancienne version valablement signée peut être rejouée. Au-dessus du seuil de délégation, c'est l'ajout d'une ligne qui est vérifié, pas son retrait. Les risques, les coûts détaillés, le site et le journal de chantier sont signés page par page, pas ligne par ligne.</li>
+</ul>
+<h2>Études, autorisations et contraintes à respecter</h2>
+<p>L'onglet « Études et permis » couvre l'amont du projet, avant les achats et le chantier. Il se lit avec l'onglet Documents, qui suit le statut des documents d'études. Deux phases lui correspondent dans la Synthèse : « Études et conception » et « Autorisations et permis ».</p>
+<ul>
+<li><strong>Autorisations et permis</strong> : une ligne par autorisation, avec ses dates (dépôt, demande de compléments, décision attendue, obtention, fin du délai de recours, caducité) et les codes des activités qu'elle conditionne. Une autorisation n'est tenue pour acquise qu'après la fin du délai de recours.</li>
+<li>La console signale des travaux engagés ou prévus sous quinze jours sans autorisation acquise, un dépôt en retard, une demande de compléments restée sans réponse, une décision qui tarde, une caducité proche.</li>
+<li><strong>Contraintes à respecter</strong> : une ligne par prescription — celles des autorisations, des études de dangers et d'impact, du contrat, de l'exploitant — avec un responsable, une échéance et la référence de la preuve. Une prescription « à respecter pendant les travaux » encore à traiter alors que l'activité a démarré est signalée, de même qu'une prescription déclarée tenue sans preuve.</li>
+<li><strong>Revues de conception et analyses de risques</strong> : les actions seulement, avec le document concerné. Un document émis bon pour construction alors qu'une action reste ouverte est signalé, plus fortement pour une HAZOP.</li>
+<li>Les délais d'instruction et de recours dépendent du pays et du régime : la console ne les connaît pas, elle compare les dates que vous saisissez. Elle ne lit ni l'arrêté ni le dossier, et ne juge pas le fond d'une HAZOP.</li>
+<li>Ces registres sont écartés par défaut du profil « Arrêt d'unité » ; l'onglet apparaît avec « Complet », « Construction » ou « Mise en service ».</li>
+</ul>
+<h2>Plan de masse</h2>
+<p>Dans l'onglet Jour, « Ajouter le plan de masse » pose une image du plan (PNG ou JPEG ; un plan en PDF s'enregistre d'abord en image). Choisissez ensuite une zone dans la liste « Placer une zone sur le plan » et cliquez à son emplacement : ses activités du jour s'y affichent, une forme par entreprise. Les zones pas encore placées restent dessous, en cases.</p>
+<ul>
+<li>L'image reste sur ce poste, réduite pour tenir dans son stockage ; elle n'est pas envoyée. La place des zones est partagée avec le projet : un autre poste qui pose le même plan retrouve les zones à leur place.</li>
+<li>Le plan sert de repère, il n'est pas lu : la console ne mesure ni distances ni emprises.</li>
+</ul>
+<h2>Projets longs et plannings MS Project</h2>
+<p>La console a été conçue sur des arrêts d'unité, qui se lisent en heures. Quand le planning couvre plus de six mois, elle change d'échelle d'elle-même.</p>
+<ul>
+<li>Les <strong>marges</strong> et les <strong>durées</strong> s'affichent en jours ouvrés (« j »), selon les heures par jour du planning ; sous trois jours, elles restent en heures.</li>
+<li>Les <strong>glissements</strong>, les <strong>retards</strong> et les délais avant un début s'affichent en jours calendaires (« j cal. »).</li>
+<li>Les <strong>dates</strong> portent l'année, sans l'heure. Les heures de main-d'œuvre restent en heures.</li>
+<li><strong>Activités critiques</strong> : avec un planning MS Project, la console reprend aussi les tâches que MS Project marque lui-même comme critiques, même si leur marge est positive. L'onglet Données le signale dans le diagnostic de lecture.</li>
+<li><strong>Nom du projet</strong> : c'est le titre donné au projet dans MS Project, et non le nom du fichier exporté.</li>
+<li><strong>Date d'état absente</strong> : si le fichier n'en donne pas, la console le dit en tête de page et propose la date du dernier enregistrement du planning. Confirmez-la ou corrigez-la : elle est gardée sur ce poste pour ce fichier.</li>
+<li><strong>Planning non recalé</strong> : une activité dont la fin prévue est passée sans être terminée est signalée (« activités à fin dépassée »). Son reste à faire est réparti à partir de la date d'état sur sa durée restante ; charge et coactivité restent alors des ordres de grandeur.</li>
+<li><strong>Capacités</strong> : quand toutes les ressources ont la capacité par défaut de MS Project (100 %), souvent une ressource par lot ou par entreprise, la console la tient pour non renseignée et n'émet pas d'alerte de surcharge.</li>
+<li><strong>Fichier .mpp</strong> : la console le lit directement, pour MS Project 2010 à 365, sans MS Project. Lecture partielle : tâches, plan, dates prévues, réelles et de référence, % achevé, liens et contraintes sont lus ; marges, heures de travail et calendriers ne le sont pas. Les marges sont recalculées à partir des liens, sans les calendriers : les activités critiques peuvent différer de celles de MS Project. Quand c'est possible, l'export XML (Fichier, Enregistrer sous, Format XML) reste plus complet.</li>
+<li><strong>Budget sans les codes du planning</strong> : dans l'onglet Coûts, chaque ligne non rattachée propose le plan du planning, chapitre par chapitre, jusqu'au quatrième niveau (avec un fichier P6 ou un tableur : ses zones). Choisissez le lot qui correspond : son avancement sert alors au calcul de l'acquis. Le choix est gardé avec le projet.</li>
+</ul>
+<h2>Importer un planning depuis Excel</h2>
+<p>Le meilleur fichier reste l'export de l'outil de planification : .xer pour Primavera P6, .xml pour MS Project. Quand vous n'avez qu'un tableau, déposez-le en Excel (.xlsx) ou en CSV, au même endroit.</p>
+<ol>
+<li>Choisissez la <strong>feuille</strong> si le classeur en a plusieurs.</li>
+<li>Indiquez la <strong>date d'état</strong> : un tableur n'en porte pas. C'est le jour où l'avancement a été relevé.</li>
+<li>Vérifiez les <strong>colonnes</strong> proposées. Le début et la fin sont nécessaires, avec le code ou le libellé. Les autres sont facultatives : avancement, prédécesseurs, marge, durée, dates réelles, dates de référence, zone, heures.</li>
+<li>
+<p>Cliquez sur « Importer ce planning ». La correspondance est retenue pour le prochain tableau aux mêmes titres.</p>
+</li>
+<li>
+<p><strong>Prédécesseurs</strong> : « 12 », « 12FS+2j », « A100 SS-4h », séparés par des points-virgules ; les sigles français (FD, DD, FF, DF) sont lus. Avec cette colonne, la console recalcule les marges et le chemin critique : ils peuvent différer de ceux de votre outil.</p>
+</li>
+<li><strong>Sans prédécesseurs</strong> : les marges du tableau sont reprises si une colonne les donne ; sinon elles sont dites inconnues. Les dates et l'avancement restent suivis.</li>
+<li>Le calendrier est supposé du lundi au vendredi, huit heures par jour (sept jours si des dates tombent le week-end), avec les jours fériés nationaux du pays choisi à l'import (France, Belgique, Pologne, Espagne, Allemagne). Contraintes et ressources ne sont pas lues.</li>
+<li>Colonnes facultatives : <strong>Entreprise</strong> (ou Responsable, Titulaire), qui devient la règle d'entreprise de l'onglet Site ; <strong>Valeur</strong> (budget de l'activité), qui pondère l'avancement des lignes de coût rattachées à une zone ; <strong>Risques</strong> (LV, HT, PC, EL…), qui prime sur le repérage des risques par les mots du libellé.</li>
+<li>Les tâches récapitulatives sont exclues quand le tableau a une colonne « Niveau hiérarchique » ou « Récapitulative ».</li>
+<li><strong>Fichiers refusés</strong> : un .mpp antérieur à MS Project 2010 (enregistrez-le en XML), un PDF (un dessin, pas des données), un ancien .xls.</li>
+</ol>
+<h2>Renvoyer l'avancement à MS Project, Navisworks et Revit</h2>
+<p>Onglet Préparation, section « Avancement relevé et échanges » : relevez ce que le terrain a fait (début réel, avancement en %, fin réelle) sur les activités en cours et les démarrages proches. Le planning importé ne change pas : le relevé part dans un fichier que le planificateur ouvre lui-même dans son outil.</p>
+<ul>
+<li><strong>MS Project</strong> (planning importé depuis MS Project seulement) : « Exporter pour MS Project » donne un classeur Excel. Dans MS Project, Fichier, Ouvrir, Classeur Excel, puis l'Assistant Importation : « Fusionner les données dans le projet actif », clé de fusion <strong>Numéro unique</strong>. Les étapes sont dans la feuille « Lisez-moi ». Ensuite, mettez la date d'état, replanifiez le reste à faire et réexportez.</li>
+<li><strong>Contrôles</strong> avant envoi : fin avant début, dates après la date d'état ou avancement inférieur à celui du planning sont écartés et listés dans le classeur. Un relevé que le planning réimporté contient déjà est marqué « Déjà dans le planning » et peut être retiré.</li>
+<li><strong>Navisworks TimeLiner</strong> : « Exporter pour Navisworks TimeLiner » donne un CSV (virgules, dates AAAA-MM-JJ HH:MM) avec dates prévues, de référence et réelles, et l'<strong>état Alidade</strong> de chaque tâche : Terminé, Critique, Front bloqué, En retard, En cours, À venir. Dans TimeLiner : Sources de données, Ajouter, Importation CSV ; liez « État Alidade » au type de tâche et créez dans Configurer un type par état avec sa couleur. Rattachez les tâches aux objets par règle sur une propriété qui porte le code d'activité.</li>
+<li><strong>Revit</strong> : « Télécharger le kit Revit » donne deux paramètres partagés (Alidade_Code, que le modeleur renseigne avec le ou les codes d'activité, et Alidade_Etat), un script pour un nœud Python Script de Dynamo et la marche à suivre. « Exporter l'état pour Revit » donne le CSV que le script lit pour remplir Alidade_Etat ; un filtre de vue par état colore la maquette. Exportée en IFC, la propriété Alidade_Code est choisie d'office dans l'onglet Maquette.</li>
+<li><strong>Calendrier MS Project</strong> : avec un export XML, les jours fériés et fermetures du calendrier du projet sont lus et appliqués au recalcul et à la charge. Depuis 0.48.0, les exceptions d'un calendrier P6 et les calendriers propres aux activités (P6 et MS Project) sont lus et appliqués eux aussi ; la section « Calendriers » de l'onglet Données les montre. Les exceptions récurrentes de MS Project sont signalées, pas appliquées.</li>
+<li>Ces fichiers sont construits d'après les formats publiés. Ni MS Project, ni Navisworks, ni Revit n'ont servi à les essayer : faites un premier essai sur une copie du planning ou du modèle.</li>
+</ul>
+<h2>De la commande à la fin de garantie</h2>
+<p>La console suit le projet de la fabrication jusqu'à la fin de garantie. Indiquez la <strong>phase du projet</strong> dans la Synthèse : elle met alors en avant les alertes et les registres qui comptent maintenant, sans rien masquer du reste.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Ce que vous tenez</th>
+<th>Où</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Achats et fabrication</td>
+<td>Commandes et jalons, avancement de fabrication, inspections chez le fournisseur, essais en usine, cautions</td>
+<td>Achats, Contrats</td>
+</tr>
+<tr>
+<td>Construction et montage</td>
+<td>Permis, consignations, journal, non-conformités, documents, événements fournisseurs</td>
+<td>Jour, EHS, Site, Documents</td>
+</tr>
+<tr>
+<td>Achèvement et mise en service</td>
+<td>Jalons d'achèvement, fiches de contrôle, systèmes, essais, essais de performance</td>
+<td>Achèvement</td>
+</tr>
+<tr>
+<td>Remise et garantie</td>
+<td>Réceptions, remise à l'exploitant, défauts sous garantie, libération des cautions et retenues</td>
+<td>Achèvement, Contrats</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Avancement de fabrication</strong> : une ligne par fourniture, mise à jour à chaque rapport. La date annoncée par le fournisseur est comparée au jalon d'expédition de la commande ; un relevé de plus de trente jours est signalé.</li>
+<li><strong>Inspections chez le fournisseur</strong> : points d'arrêt et de convocation. Une fourniture expédiée avec un point d'arrêt non levé déclenche une alerte critique.</li>
+<li><strong>Cautions et retenues</strong> (onglet Contrats) : la console prévient trente jours avant l'expiration d'une garantie financière encore en vigueur, et signale celle qui n'a pas été reçue à la date attendue.</li>
+<li><strong>Essais de performance</strong> : valeur garantie, sens (au moins ou au plus), tolérance, valeur mesurée. Une performance non atteinte renvoie vers l'article de pénalité saisi pour le contrat, s'il existe.</li>
+<li><strong>Réceptions et garantie</strong> : la fin de garantie est calculée depuis la réception provisoire et la durée saisie. La console prévient soixante jours avant.</li>
+<li><strong>Défauts sous garantie</strong> : un défaut non notifié est signalé, et proposé comme événement dans l'onglet Contrats pour suivre le délai de notification.</li>
+<li>Ces registres sont écartés par défaut du profil « Arrêt d'unité » : choisissez « Complet » ou « Construction » dans l'onglet Données, ou cochez-les un à un.</li>
+<li>La console compare des dates et des nombres saisis. Elle ne lit ni le plan d'inspection, ni l'acte de caution, ni le procès-verbal d'essai : ce qu'elle ne peut pas contrôler, elle le dit.</li>
+</ul>
+<h2>Faire lire un contrat</h2>
+<p>En bas de l'onglet Contrats, « Lire un contrat » fait lire le texte d'un contrat fournisseur par Claude. C'est une analyse contractuelle à faire valider par le responsable contrats ou un juriste : ce n'est pas une consultation juridique.</p>
+<ol>
+<li>Enregistrez le contrat, choisissez-le, puis collez son texte ou ouvrez un fichier Word (.docx), PDF ou texte.</li>
+<li><strong>Proposer les articles</strong> (page ouverte dans Claude seulement) : Claude relève les clauses qui fixent un délai, une forme ou un destinataire. Chaque proposition montre l'extrait du contrat ; cochez celles que vous gardez, elles entrent au registre des articles.</li>
+<li><strong>Demander l'analyse contractuelle</strong> d'un événement ou d'une réclamation : clauses applicables, délais et formes, ce qui appuie votre position, ce qui la fragilise, pièces à réunir, points à vérifier. L'analyse s'exporte comme les synthèses.</li>
+<li>
+<p><strong>Préparer le dossier pour Claude</strong> (partout) : la console ne transmet rien ; elle produit un texte, contrat compris, à coller vous-même dans une conversation Claude.</p>
+</li>
+<li>
+<p><strong>Citations vérifiées</strong> : une proposition dont la citation ne se retrouve pas mot pour mot dans le texte est écartée, et le nombre d'écartées est affiché. Cela prouve que la clause existe, pas que sa lecture est juste.</p>
+</li>
+<li>Un délai n'est repris que si son nombre figure dans le passage cité ; sinon il reste vide, « Non lu ».</li>
+<li>Le texte du contrat reste dans la page : il n'est ni enregistré ni partagé, et n'est transmis à Claude que sur votre clic.</li>
+<li><strong>PDF</strong> : le texte est extrait par la console. Un PDF scanné est une image : il n'est pas lu, passez-le d'abord par une reconnaissance de caractères. Un PDF protégé par mot de passe n'est pas lu non plus. L'ordre des colonnes et des tableaux peut différer de la page ; les en-têtes et pieds de page répétés sont ôtés. Vérifiez le début du texte chargé.</li>
+<li>Un contrat très long est lu en plusieurs passes ; au-delà d'environ 240 000 caractères, la console dit ce qui n'est pas lu. Avec un fichier Word à numérotation automatique, vérifiez les numéros d'article.</li>
+<li>Le droit applicable, la jurisprudence, les avenants non fournis et les échanges entre les parties ne sont pas pris en compte.</li>
+</ol>
+<h2>Données personnelles</h2>
+<p>Alidade n'est pas un registre du personnel. Ce qu'il garde sur des personnes se limite au nom que chacun déclare, aux responsables nommés dans les registres, aux accueils et habilitations, et aux retours du soir par entreprise.</p>
+<ul>
+<li><strong>À ne pas saisir</strong> : ni nom de victime, ni détail médical, ni appréciation sur une personne. Pour un incident, décrivez le fait, le lieu et l'entreprise. Le registre légal des accidents se tient ailleurs.</li>
+<li><strong>Durée de conservation</strong> (onglet Données) : choisissez 3 mois, 6 mois, 1 an ou 2 ans. L'outil compte ce qui dépasse cette durée dans le journal des modifications, le journal des imports, les retours du soir et les alertes prises en compte ou écartées dont l'échéance est passée ; « Purger » les retire après confirmation. La purge n'est jamais automatique ; une alerte discrète la rappelle quand la durée est dépassée.</li>
+<li><strong>Archive sans les noms</strong> (onglet Registres) : cochez « Sans les noms de personnes » avant « Exporter l'archive » ; les responsables, propriétaires et auteurs sont retirés du fichier, les entreprises restent.</li>
+<li>Une sauvegarde exportée avant une purge contient encore ce qui a été retiré : sa suppression vous revient. Les obligations de votre entreprise en matière de données personnelles restent les vôtres ; l'outil ne les remplit pas à votre place.</li>
+</ul>
+<h2>Lire les alertes</h2>
+<p>Une alerte donne un constat et deux pistes d'action ; elle ne décide rien à votre place.</p>
+<ul>
+<li><strong>Trois gravités</strong> : critique, sérieux, attention. Les alertes qui citent la même activité sont regroupées en une cause ; à gravité égale, la sécurité passe devant.</li>
+<li><strong>« Non contrôlé »</strong> : un registre vide n'est jamais lu comme « tout va bien ». Sans permis au registre, l'outil dit qu'il n'a pas pu contrôler les permis, pas qu'ils sont en règle.</li>
+<li><strong>Prendre en compte</strong> : ce bouton retire une cause de la liste du jour pendant trois jours, sous votre nom. Il ne corrige rien : l'alerte reste dans la liste complète et revient à l'échéance.</li>
+<li><strong>Écarter avec un motif</strong> : pour une alerte que l'équipe a décidé d'assumer, 7, 30 ou 90 jours (7 jours au plus pour une alerte critique). Le motif et votre nom sont obligatoires ; ils figurent, avec l'échéance, dans la section « Alertes écartées » du dossier de comité. À l'échéance, l'alerte revient. Une alerte de sécurité ne s'écarte pas seul : un second nom est exigé, et elle est lue au brief du matin tant qu'elle est écartée.</li>
+<li><strong>Fiche d'activité</strong> : cliquez sur un code d'activité pour voir ensemble son planning, son entreprise, ses risques, son front, ses permis, ses documents, sa commande, ses interfaces et ses retours du soir. Un clic sur un numéro de commande ouvre de même la fiche de la commande.</li>
+<li><strong>Recherche</strong> : le champ « Chercher », en haut de page, retrouve un numéro, une référence ou un nom dans le planning et tous les registres.</li>
+<li><strong>Mes actions</strong> (Synthèse) : tout ce qui a un responsable ou une échéance, tous registres confondus, filtré sur votre nom. Le retard se compte à la date d'état quand elle est passée, comme les indicateurs, sinon au jour même ; une échéance n'est en retard que le lendemain.</li>
+<li><strong>Charge de l'équipe</strong> (Synthèse, sous « Mes actions ») : une ligne par responsable avec ses actions ouvertes, en retard et sans date, les plus en retard d'abord, et une ligne pour les actions sans responsable. Cliquez un nom pour filtrer la liste sur lui. « Relancer » prépare le courriel de ce responsable : ses actions en retard (avec les jours de retard), à échéance puis sans échéance, et la demande d'un point et d'une nouvelle date pour les retards. Il s'ouvre dans votre messagerie, adressé si le responsable a une adresse dans le carnet ; relisez avant d'envoyer. <strong>Carnet d'adresses</strong> : colonne « Adresse » du même tableau, ou champ « À » du courriel, une ou plusieurs adresses séparées par une virgule. Il reste sur ce poste, dans ce navigateur : il ne part ni dans le fichier du projet, ni dans le dossier partagé, ni dans les exports. Exportez-le en CSV pour le reprendre ailleurs. La même liste part dans le jeu de données (feuille « Actions de l'équipe ») et dans la page Power BI du même nom.</li>
+<li><strong>Vue chef de projet</strong> (Synthèse, rôle « Chef de projet ») : planning projet global (fin, chemin critique, Gantt de synthèse par nœud WBS de niveau 1 ou 2 avec la référence, l'avancement, les groupes critiques, les jalons et la date d'état, puis les jalons à venir et leur écart à la référence), suivi financier global (budget, engagé, réalisé, estimation à terminaison avec l'exposition des avenants, provision, trésorerie) et suivi EHS global avec la pyramide des accidents, du mois et depuis le début. Un registre vide s'affiche « Non contrôlé », jamais comme zéro.</li>
+<li><strong>Rapports mensuels</strong> (même endroit) : le rapport management est interne ; le rapport client est construit par liste blanche, sans provision, marge, estimation à terminaison, réclamation ni risque interne. Alidade vérifie les montants avant l'export et le bloque si un chiffre interne s'y trouve. Le rapport client porte la mention BROUILLON et une clause de non-renonciation : relisez-le et signez-le avant envoi.</li>
+<li><strong>Activités à risque</strong> : elles sont repérées par des mots-clés dans le libellé. Ce classement se corrige à la main dans l'onglet EHS, activité par activité.</li>
+<li><strong>Seuils</strong> : tous les seuils sont réglables dans l'onglet Données, section « Réglages », chacun à côté de sa valeur par défaut. Ce sont des ordres de grandeur à adapter à votre projet.</li>
+</ul>
+<h2>Ce qu'on peut exporter</h2>
+<p>Indicateurs clés (Synthèse), règles de statut : SPI et CPI sur cible à 0,95 ou plus, à surveiller de 0,85 à 0,95, hors cible en dessous ; glissement de la fin sur cible à 0 jour, à surveiller jusqu'à 15 jours ; estimation à terminaison sur cible au budget courant ou en dessous, à surveiller jusqu'à 5 % au-dessus ; avancement à surveiller jusqu'à 5 points sous le prévu ; réunions hebdomadaires sur cible à 100 % tenues, à surveiller dès 75 %. Les compteurs dont la cible est zéro sont à surveiller au premier écart et hors cible au-delà d'une part de leur population : plus d'un quart des actions ouvertes ou des non-conformités ouvertes en retard, plus d'un dixième des documents suivis en retard d'émission. La sécurité n'a pas de zone à surveiller : un accident avec arrêt, un permis ou une consignation manquants sont hors cible. Sans donnée, un indicateur est « non mesuré ».</p>
+<p>Chaque export est un fichier téléchargé sur votre poste ; rien n'est envoyé à un tiers. Les documents sont à relire avant diffusion.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Sortie</th>
+<th>Onglet</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthèse du jour par zone, de J à J+5</td>
+<td>Jour</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Indicateurs clés</td>
+<td>Synthèse</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Suivi des réunions et actions</td>
+<td>Réunions</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Dossier de revue mensuelle</td>
+<td>Réunions</td>
+<td>Page à imprimer, Word, Excel, PowerPoint ou courriel</td>
+</tr>
+<tr>
+<td>Brief du matin</td>
+<td>Jour</td>
+<td>Page à imprimer, Word, Excel, PowerPoint ou courriel</td>
+</tr>
+<tr>
+<td>Retours du soir</td>
+<td>Jour</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Plan à trois semaines par entreprise</td>
+<td>Jour</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Dossier de comité</td>
+<td>Santé</td>
+<td>Page à imprimer, Word, Excel, PowerPoint ou courriel</td>
+</tr>
+<tr>
+<td>Synthèse mensuelle</td>
+<td>Registres</td>
+<td>Page à imprimer, Word, Excel, PowerPoint, courriel ou CSV</td>
+</tr>
+<tr>
+<td>Rapport mensuel management ou client</td>
+<td>Synthèse, rôle « Chef de projet »</td>
+<td>Page à imprimer, Word, Excel, PowerPoint ou courriel</td>
+</tr>
+<tr>
+<td>Projet de courrier de notification</td>
+<td>Registres, événements à notifier</td>
+<td>Texte</td>
+</tr>
+<tr>
+<td>Sauvegarde du projet</td>
+<td>Registres</td>
+<td>Fichier de sauvegarde</td>
+</tr>
+<tr>
+<td>Chaque registre</td>
+<td>Son onglet</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Alertes, journal des imports, journal des modifications, réglages</td>
+<td>Données</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Jeu de données : toutes les tables</td>
+<td>Données</td>
+<td>Classeur Excel, lisible par Power BI</td>
+</tr>
+<tr>
+<td>Projet Power BI : huit pages, dont les actions de l'équipe</td>
+<td>Données</td>
+<td>Projets Power BI Desktop (.pbip) en français et en anglais, avec le classeur</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Choisir le format</strong> : à côté des boutons « Exporter la synthèse », « Exporter le dossier de comité » et « Exporter le brief », la liste « Format » propose la page à imprimer, Word, Excel, PowerPoint ou le courriel. Le choix est gardé sur votre poste.</li>
+<li><strong>Courriel</strong> : l'outil n'envoie rien. Il affiche l'objet et le texte, avec « Ouvrir dans la messagerie » et « Copier le texte ». Si le texte est long, le lien n'en porte que le début : collez le texte complet.</li>
+<li><strong>Tableur et Power BI</strong> (onglet Données) : « Exporter le jeu de données » produit un classeur avec une feuille par table, même vide (activités, alertes, risques, chaque registre, coûts, séries par date d'état), dates et nombres typés. Pour actualiser un rapport, exportez de nouveau le fichier au même endroit sous le même nom.</li>
+<li><strong>Projet Power BI</strong> (onglet Données) : « Exporter le projet Power BI » écrit le classeur et deux projets Power BI Desktop (.pbip) qui le lisent, « Alidade Tableau de bord » en français et « Alidade Dashboard » en anglais : synthèse, planning, coûts et trésorerie, risques, alertes et actions, HSE, achats et achèvement. Indiquez d'abord le dossier où vous rangez le projet sur ce poste : le chemin du classeur est alors renseigné dans Power BI ; sinon, l'actualisation s'arrête sur la manipulation à faire (Accueil &gt; Transformer les données &gt; Modifier les paramètres, CheminFichierAlidade), où se colle le chemin du classeur ou de son dossier. Dans Edge, Chrome et l'application de bureau, vous choisissez ce dossier et tout y est écrit ; ailleurs, une archive arrive, à décompresser avant d'ouvrir le .pbip. Ouvrez le .pbip, puis Actualiser. Un nouvel export du projet le recrée : ce que vous avez changé dans Power BI dans ce dossier est remplacé.</li>
+</ul>
+<p>Le projet de courrier reprend les faits de la ligne et laisse entre crochets ce que seul votre contrat dit : article, destinataire, forme d'envoi. Il est rédigé en français quelle que soit la langue de l'interface.</p>
+<h2>Limites à connaître</h2>
+<p>Alidade est une aide à la lecture d'un planning, pas un outil de référence : l'outil source reste la référence pour les dates et les marges.</p>
+<ul>
+<li><strong>Aucun fichier client réel n'a encore été testé.</strong> Les lecteurs P6 et MS Project sont vérifiés sur de petits fichiers écrits à la main et sur un planning synthétique de 20 000 activités. Un export réel peut révéler des cas non prévus : lisez la ligne « Fichier compris » et les remarques du lecteur.</li>
+<li>La fusion des saisies simultanées a été testée avec un stockage simulé, pas encore à plusieurs dans la page réelle. Dans un registre modifié par deux personnes à la fois, une ligne retirée par l'une peut revenir par l'autre.</li>
+<li>Le planning et la maquette ne sont pas gardés : ils se réimportent à chaque ouverture.</li>
+<li>L'outil ne lit ni votre contrat, ni votre base d'achèvement, ni votre gestion documentaire : ces registres se saisissent ou s'importent en CSV.</li>
+<li>La météo en ligne n'a pas pu être vérifiée depuis l'environnement de développement ; la saisie et l'import CSV fonctionnent.</li>
+<li>Les simulations donnent des ordres de grandeur. La courbe des coûts vaut la régularité de vos mises à jour, car l'outil ne connaît pas la date de chaque dépense.</li>
+<li>Les noms saisis ne sont pas vérifiés.</li>
+<li>Les fichiers Word, Excel et PowerPoint ont été ouverts avec LibreOffice, pas avec Microsoft Office. Les documents exportés sont sobres : texte et tableaux, sans graphique.</li>
+<li>Le projet Power BI a été ouvert et actualisé dans Power BI Desktop sur le jeu de données d'un projet d'essai. À chaque modification de l'outil, son modèle est relu par la bibliothèque Tabular de Microsoft et ses fichiers par les schémas publiés par Microsoft ; le rendu des pages n'est pas contrôlé automatiquement. Les textes saisis (libellés, alertes, risques, zones) restent dans leur langue dans la version anglaise.</li>
+<li>La correspondance de colonnes propose à partir des intitulés ; elle ne devine pas le contenu. Relisez-la avant d'importer.</li>
+<li>L'avertissement de version ne fonctionne qu'avec le stockage partagé, et seulement quand quelqu'un écrit.</li>
+<li>L'écran Terrain se fie à la date du téléphone. Le second nom d'une alerte de sécurité écartée est déclaratif, comme le premier.</li>
+<li>La version anglaise n'a pas été relue par un praticien anglophone.</li>
+</ul></main></body></html>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alidade, anticiper les risques d'exécution</title>
+<meta name="claude:search" content="Page de téléchargement d'Alidade, console gratuite qui lit un planning P6, MS Project ou Excel et signale les risques d'exécution d'un arrêt d'unité ou d'un projet industriel. On y ouvre la console en ligne, on télécharge l'installeur Windows, on lit la notice et les conditions d'utilisation.">
+<meta name="description" content="Alidade lit votre planning d'arrêt d'unité ou de projet industriel (Primavera P6, MS Project, Excel) et montre où le risque d'exécution se développe. Gratuit, sans compte, vos données restent sur votre poste.">
+<meta property="og:title" content="Alidade, anticiper les risques d'exécution">
+<meta property="og:description" content="Console gratuite pour les arrêts d'unité et les projets industriels : chemin critique, marges, santé du planning, coûts, chantier. Vos données restent sur votre poste.">
+<meta property="og:image" content="https://j2globalpartners.github.io/alidade-telechargement/images/accueil.webp">
+<link rel="icon" href="images/logo-64.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobre, praticien, comme une fiche produit d'outil de chantier ; phrases courtes, tutoiement absent (public pro).
+   IDEA: la règle de visée : une ligne de mire qui part du titre vers la capture de la console.
+   PICTURE: la console réelle (exemple fictif) dans un cadre de fenêtre, grande, dans le premier écran.
+   COLOUR and TYPE: pétrole Alidade #0c5a6b dominant, fond clair #eef2f3, laiton #b8893a en accent ; Inter.
+   LAYOUT: bandeau pétrole pleine largeur, titre au-dessus, capture dessous ; puis colonnes simples. */
+:root{color-scheme:light dark;--bg:light-dark(#eef2f3,#0d171c);--surf:light-dark(#fff,#16232b);--ink:light-dark(#10242c,#e6eef0);--doux:light-dark(#4a5d65,#a9bac0);--trait:light-dark(#d5dde0,#2c3e47);--acc:light-dark(#0c5a6b,#5cc3d6);--acc-ink:light-dark(#fff,#06242b);--laiton:#b8893a;--hero:#0c5a6b}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--acc)}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+header.top{position:sticky;top:0;z-index:5;background:var(--hero);color:#fff;padding:10px max(5vw,16px)}
+header.top .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.marque{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+.marque img{width:32px;height:32px;border-radius:6px;background:#fff}
+nav{display:flex;gap:4px 18px;flex-wrap:wrap;margin-left:auto}
+nav a{color:#dcecef;text-decoration:none;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:#fff;text-decoration:underline}
+.hero{background:var(--hero);color:#fff;padding-bottom:0;position:relative}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:0 0 16px;max-width:20ch;text-wrap:balance;font-weight:800}
+.hero p.lead{font-size:clamp(17px,2vw,20px);max-width:62ch;margin:0 0 24px;color:#dcecef}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:8px;font-weight:600;text-decoration:none;font-size:16px;border:2px solid transparent}
+.btn.plein{background:#fff;color:#0c5a6b}
+.btn.creux{border-color:#9fd3dc;color:#fff}
+.btn:focus-visible{outline:3px solid var(--laiton);outline-offset:2px}
+.hero small{display:block;color:#b9dbe1;font-size:14px;margin-bottom:36px}
+.visee{position:relative}
+.visee::before{content:"";position:absolute;left:-5vw;right:-5vw;top:50%;border-top:1px dashed rgba(255,255,255,.25)}
+.fenetre{position:relative;background:#fff;border-radius:10px 10px 0 0;box-shadow:0 -2px 0 #9fd3dc inset,0 24px 60px rgba(0,0,0,.35);overflow:hidden}
+.fenetre .barre{height:28px;background:#dfe7ea;display:flex;gap:7px;align-items:center;padding:0 12px}
+.fenetre .barre i{width:11px;height:11px;border-radius:50%;background:#b9c6cb}
+.fenetre img{display:block;width:100%;height:auto}
+.note-fictif{font-size:13px;color:var(--doux);text-align:right;margin:8px 0 0}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+.intro{max-width:64ch;color:var(--doux);margin:0 0 28px}
+.grille{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.carte{background:var(--surf);border:1px solid var(--trait);border-radius:10px;padding:20px}
+.carte p{margin:0;color:var(--doux)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:44px}
+.duo.inv{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.duo.inv .txt{order:2}
+.duo img{width:100%;height:auto;border-radius:8px;border:1px solid var(--trait);background:#fff}
+.duo ul{padding-left:20px;margin:8px 0 0;color:var(--doux)}
+.formats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+.formats li{background:var(--surf);border:1px solid var(--trait);border-radius:999px;padding:6px 14px;font-size:15px}
+.alt{background:var(--surf);border-block:1px solid var(--trait)}.alt .carte,.alt details{background:var(--bg)}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.choix .carte{display:flex;flex-direction:column;gap:12px}
+.choix .carte .btn{align-self:flex-start;background:var(--acc);color:var(--acc-ink)}
+.choix ul{margin:0;padding-left:20px;color:var(--doux)}
+.etapes{counter-reset:e;list-style:none;padding:0;margin:0}
+.etapes li{counter-increment:e;position:relative;padding:0 0 14px 44px}
+.etapes li::before{content:counter(e);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:700;font-size:15px}
+.alerte{border-left:4px solid var(--laiton);background:light-dark(#fbf5ea,#2a2417);padding:14px 18px;border-radius:0 8px 8px 0;margin:6px 0 0}
+.alerte p{margin:0 0 6px}.alerte p:last-child{margin:0}
+.empreinte{font:13px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere;color:var(--doux)}
+details{background:var(--surf);border:1px solid var(--trait);border-radius:10px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
+details p{margin:0 0 14px;color:var(--doux)}
+footer{background:#10242c;color:#c8d6da;font-size:14px}
+footer a{color:#9fd3dc}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+.provisoire{display:inline-block;background:var(--laiton);color:#1a1205;font-size:13px;font-weight:600;padding:2px 8px;border-radius:4px}
+@media(max-width:760px){header.top{position:static}.duo,.duo.inv{grid-template-columns:minmax(0,1fr)}.duo.inv .txt{order:0}nav{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.fenetre{animation:monte .7s ease-out both}@keyframes monte{from{transform:translateY(24px);opacity:0}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="marque" href="#"><img src="images/logo-64.png" alt="" width="32" height="32">Alidade</a>
+  <nav aria-label="Sections">
+    <a href="#film">Film</a>
+    <a href="#fonctions">Ce qu'il fait</a>
+    <a href="#telecharger">Télécharger</a>
+    <a href="#questions">Questions</a>
+    <a href="#retours">Retours</a>
+    <a href="conditions.html">Conditions</a>
+  </nav>
+</div></header>
+
+<section class="band hero"><div class="wrap">
+  <h1>Voir le risque d'exécution avant qu'il ne coûte des jours</h1>
+  <p class="lead">Alidade lit le planning de votre arrêt d'unité ou de votre projet industriel, exporté de Primavera P6, de MS Project ou d'Excel, et montre chaque jour où le risque se développe et ce qu'il faut lever d'abord.</p>
+  <div class="cta">
+    <a class="btn plein" href="console/">Ouvrir la console en ligne</a>
+    <a class="btn creux" href="#telecharger">Télécharger pour Windows</a>
+  </div>
+  <small>Gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.51.0 du 11 décembre 2026</small>
+  <div class="visee">
+    <div class="fenetre"><div class="barre" aria-hidden="true"><i></i><i></i><i></i></div>
+      <img src="images/accueil.webp" width="1440" height="820" alt="Écran de synthèse d'Alidade : parcours de démarrage en cinq étapes, phase du projet et liste des causes à traiter aujourd'hui">
+    </div>
+  </div>
+</div></section>
+<div class="wrap" style="padding:0 max(5vw,16px)"><p class="note-fictif">Captures prises sur le jeu d'exemple fictif livré avec Alidade.</p></div>
+
+<section class="band" id="film"><div class="wrap">
+  <h2>Alidade en deux minutes</h2>
+  <p class="intro">Démonstration sur un arrêt de raffinerie fictif, de l'import du planning jusqu'à la réception. Film en anglais, sous-titré en anglais.</p>
+  <video controls preload="none" playsinline poster="video/affiche.jpg" width="1920" height="1080" style="width:100%;height:auto;border-radius:10px;border:1px solid var(--trait);background:#0c5a6b">
+    <source src="video/alidade-film-en.mp4" type="video/mp4">
+    <a href="video/alidade-film-en.mp4">Télécharger le film (MP4, 27 Mo)</a>
+  </video>
+  <p class="note-fictif" style="text-align:left">Données inventées. Voix de synthèse : Piper TTS, voix LibriTTS (CC BY 4.0).</p>
+</div></section>
+
+<section class="band alt" id="fonctions"><div class="wrap">
+  <h2>Un outil de planificateur, pensé pour le terrain</h2>
+  <p class="intro">Alidade ne remplace pas P6 ni MS Project. Il lit leur export et répond aux questions de la réunion du matin : la fin tient-elle, qu'est-ce qui est devenu critique, qu'est-ce qui bloque demain.</p>
+  <div class="grille">
+    <div class="carte"><h3>Fin et chemin critique</h3><p>Fin prévisionnelle contre la référence, activités critiques et quasi critiques, marges qui fondent d'une mise à jour à l'autre.</p></div>
+    <div class="carte"><h3>Santé du planning</h3><p>Contrôle façon DCMA : logique, contraintes, marges excessives, continuité du chemin critique, BEI et CPLI, avec la raison de chaque verdict.</p></div>
+    <div class="carte"><h3>Chantier et sécurité</h3><p>Coactivité, permis de travail, préparation des démarrages, courbes en S par entreprise, registres tenus par chaque métier.</p></div>
+    <div class="carte"><h3>Coûts et synthèse</h3><p>Budget, dépensé et prévision à terminaison par fournisseur, rapport mensuel de direction et version client contrôlée.</p></div>
+  </div>
+  <ul class="formats" aria-label="Formats lus">
+    <li>Primavera P6 (XER)</li><li>MS Project (XML et .mpp)</li><li>Excel et CSV</li><li>Maquette IFC</li>
+  </ul>
+
+  <div class="duo">
+    <div class="txt"><h3>Le planning global en un écran</h3><p class="intro" style="margin:0">Une ligne par zone ou nœud WBS, la référence sous la prévision, la date d'état en pointillé. Un clic sur une barre ouvre le détail des activités.</p></div>
+    <img src="images/gantt.webp" width="1180" height="600" loading="lazy" alt="Gantt de synthèse : fin prévisionnelle en rouge à +38 h, avancement 68 %, six zones avec leur barre de référence">
+  </div>
+  <div class="duo inv">
+    <div class="txt"><h3>Temps et finances, projet et fournisseurs</h3><p class="intro" style="margin:0">La courbe du budget, du dépensé et de la prévision à terminaison, puis la même lecture pour chaque fournisseur, avec l'écart et le CPI.</p></div>
+    <img src="images/couts.webp" width="1180" height="731" loading="lazy" alt="Courbe en S des coûts : budget, dépensé et prévision avec provisions, de fin novembre à mi-décembre">
+  </div>
+</div></section>
+
+<section class="band" id="telecharger"><div class="wrap">
+  <h2>Deux façons de l'utiliser</h2>
+  <p class="intro">Le contenu est le même. Choisissez selon votre poste et votre politique informatique.</p>
+  <div class="choix">
+    <div class="carte">
+      <h3>Dans le navigateur</h3>
+      <ul><li>Rien à installer : Edge, Chrome ou Firefox récents.</li><li>Vos saisies restent dans ce navigateur, sur ce poste.</li><li>Pratique pour essayer, ou sur un poste verrouillé.</li></ul>
+      <a class="btn" href="console/">Ouvrir la console</a>
+    </div>
+    <div class="carte">
+      <h3>Application Windows</h3>
+      <ul><li>Windows 10 ou 11, 64 bits, installation pour l'utilisateur seul (pas de droits administrateur).</li><li>Projets enregistrés dans un fichier chiffré sur le poste.</li><li>Ouvre directement vos fichiers XER, XML et .mpp.</li></ul>
+      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.51.0/Alidade-0.51.0-installation.exe">Télécharger l'installeur (0.51.0)</a>
+    </div>
+  </div>
+
+  <div class="duo" style="align-items:start">
+    <div>
+      <h3>Installer sous Windows</h3>
+      <ol class="etapes">
+        <li>Téléchargez <strong>Alidade-0.51.0-installation.exe</strong>.</li>
+        <li>Lancez-le. Windows affiche « Windows a protégé votre ordinateur ».</li>
+        <li>Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</li>
+        <li>Suivez l'assistant d'installation (le dossier est modifiable). Alidade s'ouvre sur le jeu d'exemple fictif : importez votre planning.</li>
+      </ol>
+    </div>
+    <div>
+      <div class="alerte">
+        <p><strong>Pourquoi cet avertissement ?</strong> L'installeur n'est pas encore signé par un certificat de signature de code. Windows SmartScreen avertit donc pour tout logiciel récent dont l'éditeur n'est pas encore reconnu. La signature au nom de J2 Global Partners est en cours de mise en place.</p>
+        <p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 (PowerShell : <code>Get-FileHash .\Alidade-0.51.0-installation.exe</code>) :</p>
+        <p class="empreinte" id="sha">Empreinte indiquée sur la page de la version 0.51.0.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
+  <h2>Questions fréquentes</h2>
+  <details><summary>Mon planning est-il envoyé quelque part ?</summary><p>Non. Tout se calcule sur votre poste, dans la page ou l'application. Le seul appel réseau est la prévision météo de la vue du jour (service Open-Meteo), que vous déclenchez et à laquelle seules les coordonnées du site sont envoyées.</p></details>
+  <details><summary>Quels plannings sont lus ?</summary><p>Les exports XER de Primavera P6, les XML de MS Project, les fichiers .mpp de MS Project 2010 à 365 en lecture partielle, et les tableaux Excel ou CSV. L'onglet Données dit quelle part du fichier a été comprise.</p></details>
+  <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, y compris pour un usage professionnel au sein de votre organisation. Les conditions sont sur la page <a href="conditions.html">Conditions d'utilisation</a>.</p></details>
+  <details><summary>Où est la notice ?</summary><p>Dans la console, onglet Notice, aussi ouvert directement par <a href="console/#notice">ce lien</a>. Vous pouvez aussi la lire ici en <a href="notice.html">version page</a>.</p></details>
+  <details><summary>Comment recevoir les nouvelles versions ?</summary><p>Revenez sur cette page : chaque version y est publiée avec ses nouveautés. La mise à jour automatique de l'application Windows viendra plus tard.</p></details>
+  <details><summary>Le code source est-il ouvert ?</summary><p>Non. Alidade est un logiciel gratuit mais propriétaire, édité par J2 Global Partners. Les composants de tiers et leurs licences sont listés dans les <a href="console/MENTIONS-TIERCES.md">mentions tierces</a>.</p></details>
+</div></section>
+
+<section class="band" id="retours"><div class="wrap">
+  <h2>Vos retours font avancer l'outil</h2>
+  <p class="intro">Un planning mal lu, une alerte qui n'a pas de sens sur votre chantier, une fonction qui vous manque : dites-le. Pour un fichier mal lu, joignez le « rapport de lecture anonymisé » de l'onglet Données : il décrit la structure du planning sans libellé, code ni nom.</p>
+  <div class="cta">
+    <a class="btn" style="background:var(--acc);color:var(--acc-ink)" href="https://github.com/j2globalpartners/alidade-telechargement/issues/new">Signaler un problème ou une idée</a>
+    <a class="btn" style="border-color:var(--acc);color:var(--acc)" href="mailto:jonathan.salomez@j2globalpartners.com">Écrire à jonathan.salomez@j2globalpartners.com</a>
+  </div>
+  <p style="color:var(--doux);font-size:14px;margin:0">Le premier lien demande un compte GitHub gratuit. N'envoyez jamais de planning ni de donnée confidentielle de projet.</p>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div>© 2026 J2 Global Partners · Alidade 0.51.0</div>
+  <div><a href="conditions.html">Conditions d'utilisation</a> · <a href="console/MENTIONS-TIERCES.md">Mentions tierces</a> · <a href="https://open-meteo.com/">Données météo Open-Meteo (CC BY 4.0)</a></div>
+</div></footer>
+</body>
+</html>
