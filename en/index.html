@@ -64,9 +64,9 @@ h3{font-size:19px;margin:0 0 6px}
 .formats{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
 .formats li{background:var(--surf);border:1px solid var(--trait);border-radius:999px;padding:6px 14px;font-size:15px}
 .alt{background:var(--surf);border-block:1px solid var(--trait)}.alt .carte,.alt details{background:var(--bg)}
-.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px}
+.choix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:18px}
 .choix .carte{display:flex;flex-direction:column;gap:12px}
-.choix .carte .btn{align-self:flex-start;background:var(--acc);color:var(--acc-ink)}
+.choix .carte .btn{align-self:flex-start;margin-top:auto;background:var(--acc);color:var(--acc-ink)}
 .choix ul{margin:0;padding-left:20px;color:var(--doux)}
 .etapes{counter-reset:e;list-style:none;padding:0;margin:0}
 .etapes li{counter-increment:e;position:relative;padding:0 0 14px 44px}
@@ -106,7 +106,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a class="btn plein console" href="../console/">Open the online console</a>
     <a class="btn creux" href="#telecharger">Download for Windows</a>
   </div>
-  <small>Free · no account · your schedule never leaves your computer · version 0.51.0, 11 December 2026</small>
+  <small>Also as an <a href="#telecharger" style="color:#fff">offline HTML file and in Claude</a> · free · no account · your schedule never leaves your computer · version 0.51.0, 11 December 2026</small>
   <div class="visee">
     <div class="fenetre"><div class="barre" aria-hidden="true"><i></i><i></i><i></i></div>
       <img src="../images/en/accueil.webp" width="1440" height="820" alt="Alidade summary screen: five-step getting-started path, project phase and key indicators">
@@ -149,13 +149,23 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <section class="band" id="telecharger"><div class="wrap">
-  <h2>Two ways to use it</h2>
-  <p class="intro">Same content either way. Choose according to your computer and your IT policy.</p>
+  <h2>Four ways to use it</h2>
+  <p class="intro">The same console, version 0.51.0, in four forms. Choose according to your computer and your IT policy.</p>
   <div class="choix">
     <div class="carte">
       <h3>In the browser</h3>
       <ul><li>Nothing to install: a recent Edge, Chrome or Firefox.</li><li>What you enter stays in this browser, on this computer.</li><li>Handy to try it out, or on a locked-down computer.</li></ul>
       <a class="btn console" href="../console/">Open the console</a>
+    </div>
+    <div class="carte">
+      <h3>Offline HTML file</h3>
+      <ul><li>A single 5 MB file to keep on your computer or a shared drive.</li><li>Opens with a double-click, no network, no installation.</li><li>What you enter stays in this computer's browser.</li></ul>
+      <a class="btn" href="../console/index.html" download="alidade-0.51.0.html">Download the HTML file</a>
+    </div>
+    <div class="carte">
+      <h3>In Claude</h3>
+      <ul><li>The console published as a Claude app, on claude.ai.</li><li>Also opens on phones and tablets.</li><li>Calculations stay in your browser.</li></ul>
+      <a class="btn" href="https://claude.ai/artifact/2oRW1Hch8CVUji67zhP5tc">Open in Claude</a>
     </div>
     <div class="carte">
       <h3>Windows application</h3>
