@@ -92,6 +92,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#film">Video</a>
     <a href="#fonctions">What it does</a>
     <a href="#telecharger">Download</a>
+    <a href="#claude">Claude</a>
     <a href="#questions">FAQ</a>
     <a href="#retours">Feedback</a>
     <a href="../conditions.html">Terms</a>
@@ -194,7 +195,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band alt" id="questions"><div class="wrap">
+<section class="band alt" id="claude"><div class="wrap">
+  <h2>Analyse your exports with Claude</h2>
+  <p class="intro">The “alidade-exports” skill teaches Claude to read the files the console exports (alerts, indicators, risk register, TimeLiner export, anonymised reading report, JSON backup) and to turn them into a schedule risk analysis: will the finish hold, what threatens it, what is missing from the data. It relies on public methods (DCMA checks, critical path, earned value, probability × impact matrix). Claude answers in your language.</p>
+  <div class="duo" style="align-items:start;margin-top:0">
+    <div>
+      <h3>Add it to Claude</h3>
+      <ol class="etapes">
+        <li>Download <strong>alidade-exports.zip</strong> (do not unzip it).</li>
+        <li>On claude.ai, check that “Code execution and file creation” is turned on in Settings, Capabilities (Team and Enterprise plans: an owner enables it).</li>
+        <li>Open Plugins in the sidebar (claude.ai/plugins), click Add, then “Upload plugin”, and choose the zip. If your sidebar still shows Customize: Skills, +, Create skill, Upload a skill.</li>
+        <li>In a conversation, drop your Alidade exports and ask, for example, “Analyse these Alidade exports”.</li>
+      </ol>
+      <p style="color:var(--doux);font-size:14px">Claude Code: unzip it into <code>~/.claude/skills/</code>. With the same account, a skill added on claude.ai is also picked up automatically.</p>
+      <a class="btn" style="background:var(--acc);color:var(--acc-ink)" href="../claude/alidade-exports.zip" download>Download the skill (zip)</a>
+    </div>
+    <div>
+      <div class="alerte">
+        <p><strong>What Claude sees.</strong> The console sends nothing: only the files you drop into the conversation are read by Claude, under the rules of your Claude account. Prefer the anonymised reading report and exports without names of people, and do not upload a schedule your contract forbids you to share.</p>
+        <p>The skill is a folder of text (instructions, format descriptions, methods, and a small Python script that summarises the files). You can open and read it before adding it.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
   <h2>Frequently asked questions</h2>
   <details><summary>Is my schedule sent anywhere?</summary><p>No. Everything is computed on your computer, in the page or the application. The only network call is the weather forecast in the day view (Open-Meteo service), which you trigger and which receives only the site coordinates.</p></details>
   <details><summary>Which schedules can it read?</summary><p>Primavera P6 XER exports, MS Project XML, MS Project 2010 to 365 .mpp files (partial reading), and Excel or CSV tables. The Data tab says what share of the file was understood.</p></details>
@@ -205,7 +230,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <details><summary>Is the source code open?</summary><p>No. Alidade is free but proprietary software published by J2 Global Partners. Third-party components and their licences are listed in the <a href="../console/MENTIONS-TIERCES.md">third-party notices</a>.</p></details>
 </div></section>
 
-<section class="band" id="retours"><div class="wrap">
+<section class="band alt" id="retours"><div class="wrap">
   <h2>Your feedback moves the tool forward</h2>
   <p class="intro">A schedule read wrongly, an alert that makes no sense on your site, a feature you miss: tell us. For a file read wrongly, attach the “anonymised reading report” from the Data tab: it describes the structure of the schedule with no description, code or name.</p>
   <div class="cta">
