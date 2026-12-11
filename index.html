@@ -103,7 +103,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h1>Voir le risque d'exécution avant qu'il ne coûte des jours</h1>
   <p class="lead">Alidade lit le planning de votre arrêt d'unité ou de votre projet industriel, exporté de Primavera P6, de MS Project ou d'Excel, et montre chaque jour où le risque se développe et ce qu'il faut lever d'abord.</p>
   <div class="cta">
-    <a class="btn plein" href="console/">Ouvrir la console en ligne</a>
+    <a class="btn plein console" href="console/">Ouvrir la console en ligne</a>
     <a class="btn creux" href="#telecharger">Télécharger pour Windows</a>
   </div>
   <small>Gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.51.0 du 11 décembre 2026</small>
@@ -155,7 +155,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="carte">
       <h3>Dans le navigateur</h3>
       <ul><li>Rien à installer : Edge, Chrome ou Firefox récents.</li><li>Vos saisies restent dans ce navigateur, sur ce poste.</li><li>Pratique pour essayer, ou sur un poste verrouillé.</li></ul>
-      <a class="btn" href="console/">Ouvrir la console</a>
+      <a class="btn console" href="console/">Ouvrir la console</a>
     </div>
     <div class="carte">
       <h3>Application Windows</h3>
@@ -208,5 +208,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <div>© 2026 J2 Global Partners · Alidade 0.51.0</div>
   <div><a href="conditions.html">Conditions d'utilisation</a> · <a href="console/MENTIONS-TIERCES.md">Mentions tierces</a> · <a href="https://open-meteo.com/">Données météo Open-Meteo (CC BY 4.0)</a></div>
 </div></footer>
+<script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{localStorage.setItem("amers.langue",JSON.stringify("fr"))}catch(e){}})}</script>
 </body>
 </html>
