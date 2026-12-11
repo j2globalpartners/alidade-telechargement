@@ -92,6 +92,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#film">Film</a>
     <a href="#fonctions">Ce qu'il fait</a>
     <a href="#telecharger">Télécharger</a>
+    <a href="#claude">Claude</a>
     <a href="#questions">Questions</a>
     <a href="#retours">Retours</a>
     <a href="conditions.html">Conditions</a>
@@ -194,7 +195,31 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band alt" id="questions"><div class="wrap">
+<section class="band alt" id="claude"><div class="wrap">
+  <h2>Analyser vos exports avec Claude</h2>
+  <p class="intro">Le skill « alidade-exports » apprend à Claude à lire les fichiers que la console exporte (alertes, indicateurs, registre des risques, export TimeLiner, rapport de lecture anonymisé, sauvegarde JSON) et à en tirer une analyse du risque planning : la date de fin tient-elle, ce qui la menace, ce qui manque dans les données. Il s'appuie sur des méthodes publiques (contrôles DCMA, chemin critique, valeur acquise, matrice probabilité × impact). Claude répond dans votre langue.</p>
+  <div class="duo" style="align-items:start;margin-top:0">
+    <div>
+      <h3>L'ajouter dans Claude</h3>
+      <ol class="etapes">
+        <li>Téléchargez <strong>alidade-exports.zip</strong> (ne le décompressez pas).</li>
+        <li>Sur claude.ai, vérifiez dans Paramètres, Capacités, que l'exécution de code et la création de fichiers est activée (offres Team et Enterprise : c'est l'administrateur qui l'autorise).</li>
+        <li>Ouvrez Plugins dans la barre latérale (claude.ai/plugins), cliquez sur Ajouter, choisissez l'import d'un plugin («&nbsp;Upload plugin&nbsp;») et sélectionnez le zip. Si votre barre latérale affiche encore Personnaliser : Skills, puis +, puis l'import d'un skill.</li>
+        <li>Dans une conversation, déposez vos exports Alidade et demandez par exemple «&nbsp;Analyse ces exports Alidade&nbsp;».</li>
+      </ol>
+      <p style="color:var(--doux);font-size:14px">Claude Code : décompressez le zip dans <code>~/.claude/skills/</code>. Avec le même compte, un skill ajouté sur claude.ai y est aussi repris automatiquement.</p>
+      <a class="btn" style="background:var(--acc);color:var(--acc-ink)" href="claude/alidade-exports.zip" download>Télécharger le skill (zip)</a>
+    </div>
+    <div>
+      <div class="alerte">
+        <p><strong>Ce que voit Claude.</strong> La console n'envoie rien : seuls les fichiers que vous déposez dans la conversation sont lus par Claude, selon les règles de votre compte Claude. Préférez le rapport de lecture anonymisé et les exports sans noms de personnes, et ne déposez pas un planning que votre contrat vous interdit de partager.</p>
+        <p>Le skill est un dossier de texte (consignes, description des formats, méthodes, et un petit script Python qui résume les fichiers). Vous pouvez l'ouvrir et le lire avant de l'ajouter.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="questions"><div class="wrap">
   <h2>Questions fréquentes</h2>
   <details><summary>Mon planning est-il envoyé quelque part ?</summary><p>Non. Tout se calcule sur votre poste, dans la page ou l'application. Le seul appel réseau est la prévision météo de la vue du jour (service Open-Meteo), que vous déclenchez et à laquelle seules les coordonnées du site sont envoyées.</p></details>
   <details><summary>Quels plannings sont lus ?</summary><p>Les exports XER de Primavera P6, les XML de MS Project, les fichiers .mpp de MS Project 2010 à 365 en lecture partielle, et les tableaux Excel ou CSV. L'onglet Données dit quelle part du fichier a été comprise.</p></details>
@@ -204,7 +229,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <details><summary>Le code source est-il ouvert ?</summary><p>Non. Alidade est un logiciel gratuit mais propriétaire, édité par J2 Global Partners. Les composants de tiers et leurs licences sont listés dans les <a href="console/MENTIONS-TIERCES.md">mentions tierces</a>.</p></details>
 </div></section>
 
-<section class="band" id="retours"><div class="wrap">
+<section class="band alt" id="retours"><div class="wrap">
   <h2>Vos retours font avancer l'outil</h2>
   <p class="intro">Un planning mal lu, une alerte qui n'a pas de sens sur votre chantier, une fonction qui vous manque : dites-le. Pour un fichier mal lu, joignez le « rapport de lecture anonymisé » de l'onglet Données : il décrit la structure du planning sans libellé, code ni nom.</p>
   <div class="cta">
