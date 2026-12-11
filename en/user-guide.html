@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alidade, user guide</title>
+<meta name="claude:search" content="User guide for Alidade, the execution-risk console: getting started, tabs, registers, imports and exports. A text page to read or print.">
+<link rel="icon" href="../images/logo-64.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d171c);--ink:light-dark(#10242c,#e6eef0);--doux:light-dark(#4a5d65,#a9bac0);--trait:light-dark(#d5dde0,#2c3e47);--acc:light-dark(#0c5a6b,#5cc3d6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,"Segoe UI",sans-serif}
+header{background:#0c5a6b;color:#fff;padding:12px max(5vw,16px)}header a{color:#fff;text-decoration:none;font-weight:800;font-size:19px;display:inline-flex;gap:10px;align-items:center}header img{width:28px;height:28px;background:#fff;border-radius:6px}
+main{max-width:820px;margin:0 auto;padding:32px max(5vw,16px) 64px}
+a{color:var(--acc)}h1{font-size:clamp(28px,4vw,40px);line-height:1.1}h2{margin-top:2em}
+table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px solid var(--trait);padding:6px 8px;text-align:left;vertical-align:top}
+.scroll{overflow-x:auto}pre{white-space:pre-wrap;font:15px/1.6 Inter,system-ui,sans-serif}
+.provisoire{border-left:4px solid #b8893a;background:light-dark(#fbf5ea,#2a2417);padding:14px 18px;border-radius:0 8px 8px 0}
+</style></head><body><header><a href="./"><img src="../images/logo-64.png" alt="">Alidade</a></header><main>
+<h1>Alidade — user guide</h1>
+<p>Alidade reads a turnaround or industrial project schedule and says, every day, what is likely to go wrong and what to clear first. Everything is computed in your browser: the imported schedule is sent nowhere. The tool proposes, you decide.</p>
+<h2>Getting started</h2>
+<p>When it opens, the page shows a fictitious sample: a major turnaround of a hydrotreating unit. It is there to discover the tool and disappears as soon as you import your own schedule.</p>
+<ol>
+<li>Export your schedule: an XER file from Primavera P6, an XML file from MS Project, or the .mpp file itself (MS Project 2010 to 365, partial reading).</li>
+<li>Click “Import a schedule”, top right (in “Menu” on a narrow screen), and choose the file. You can also drop it into the frame of the Data tab.</li>
+<li>Read the line “File understood at … %” in the Data tab. It says what share of the activities, links and float the tool could read. Below 90 %, look at the reader remarks just underneath. “Export the anonymised reading report” produces a file describing the structure of the schedule and what was not understood, with no description, code or name: check it, then pass it on to have the reader fixed.</li>
+<li>If you can, add the previous schedule update in the same tab: the tool then shows what has moved.</li>
+<li>Choose your role in the list at the top of the page (in “Menu” on a narrow screen). It arranges the tabs and filters the alerts of the day; it removes no data.</li>
+<li>Enter your name at the top of the Summary. It signs your acknowledgements and your changes, and filters “My actions”.</li>
+<li>In the Data tab, “Project profile” section, confirm the project type and set aside the registers you will not keep: ten registers kept are better than thirty half empty. On first opening, the tool proposes the “Unit turnaround” profile, shorter than the full profile; no line already entered is hidden by this choice.</li>
+</ol>
+<p>The Overview shows this path in five steps — import the schedule, say who you are, choose your role, confirm the profile, keep a first register — and ticks them by itself. “Hide this path” removes it; it can be shown again from the Data tab.</p>
+<p>The “First steps” section, at the top of the Data tab, gives for each role what to import, which registers to keep first and where to look. The “Français / English” button changes the interface language; an imported schedule is never translated.</p>
+<h2>The tabs</h2>
+<p>The tabs are arranged in seven groups, shown on one line at the top of the page: clicking a group opens its submenu, clicking a tab shows it. The group of the tab shown is underlined. With the keyboard, the arrow keys move between groups and through the submenu; Escape closes it. Clicking an activity code, in any tab, opens its activity sheet. The header carries the project name, the data date and, where relevant, statuses: old schedule, read-only, shared storage, different version. The tabs stay visible when you scroll down; on a phone they become a drop-down list next to the “Menu” button.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Group</th>
+<th>Tab</th>
+<th>What you do there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Steering</td>
+<td>Summary</td>
+<td>Read the key indicators (target, status, trend), the causes to address today and the full list of alerts</td>
+</tr>
+<tr>
+<td>Steering</td>
+<td>Health</td>
+<td>See the status by area, take a project snapshot, export the committee pack, check register upkeep</td>
+</tr>
+<tr>
+<td>Steering</td>
+<td>Meetings</td>
+<td>Track project and site meetings and their actions every week; prepare the monthly review (schedule, contents, PMO review, agenda, pack)</td>
+</tr>
+<tr>
+<td>Steering</td>
+<td>Registers</td>
+<td>Keep risks, assumptions, decisions, events to notify and correspondence; back up, archive</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Planning</td>
+<td>Detailed Gantt (one bar per activity, baseline, links), critical path, float, movements since the previous update, path to an intermediate milestone</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Performance</td>
+<td>Progress, SPI, CPI, cumulative curves</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Resources</td>
+<td>Load by trade against capacity</td>
+</tr>
+<tr>
+<td>Planning</td>
+<td>Simulation</td>
+<td>Test a scenario, simulate the finish date (P50, P80) with the register risks</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>Day</td>
+<td>Daily summary by area (SIMOPS, lifts, deliveries, isolations), view from D to D+5, weather, morning brief, evening feedback</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>Field</td>
+<td>A single screen for the phone: the commitments of the real day, “Done” or “Not done”, what is blocking, and a button to report a fact</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>Readiness</td>
+<td>Workfaces ready or not, constraints to clear</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>Site</td>
+<td>Contractors, S-curves by contractor, headcount, facilities, deliveries</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>EHS</td>
+<td>High-risk activities, concurrent work, incidents, safety walks, site induction and certifications, permits, isolations, prevention plans</td>
+</tr>
+<tr>
+<td>Site and safety</td>
+<td>Model</td>
+<td>See progress in an IFC model, or in the schematic model when the project has none</td>
+</tr>
+<tr>
+<td>Costs, procurement and contracts</td>
+<td>Costs</td>
+<td>Whole-project committed and spent, planned, actual and forecast; monthly table; estimate at completion, exposure, EMV, cash flow, time and finance by supplier</td>
+</tr>
+<tr>
+<td>Costs, procurement and contracts</td>
+<td>Procurement and interfaces</td>
+<td>Critical orders, factory tests by supplier, factory punch items, interfaces between packages, quotations</td>
+</tr>
+<tr>
+<td>Costs, procurement and contracts</td>
+<td>Contracts</td>
+<td>Supplier contracts and their clauses, events to notify to suppliers, claims received, draft letters</td>
+</tr>
+<tr>
+<td>Engineering and permits</td>
+<td>Engineering and permits</td>
+<td>Authorisations and permits, requirements to comply with, design review actions</td>
+</tr>
+<tr>
+<td>Engineering and permits</td>
+<td>Documents</td>
+<td>Revisions and statuses, issued for construction, site mark-ups, transmittals, technical inspector findings (AODEX, CRCT) ranked and assigned to a work package</td>
+</tr>
+<tr>
+<td>Completion and handover</td>
+<td>Completion</td>
+<td>Milestones by system, punch items, non-conformances, check sheets, handover to operations</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Assistant</td>
+<td>Ask a question about the schedule (available in Claude only)</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Data</td>
+<td>Import, set thresholds, read the logs, first steps</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>Guide</td>
+<td>This guide</td>
+</tr>
+</tbody>
+</table></div>
+<h2>The working rhythm</h2>
+<p>The tool follows four moments: the morning, the evening, the schedule update and the committee.</p>
+<h3>Every morning</h3>
+<ol>
+<li>Summary: read “To address today”, ten causes at most, safety first, then “My actions”.</li>
+<li>Day: check the weather and restrictions, then export the morning brief and review it before reading it on site.</li>
+<li>Day, “Commitments and evening feedback” section: tick the activities you promise; promise only those whose workface is ready.</li>
+</ol>
+<h3>Every evening</h3>
+<ol>
+<li>Day, “Evening feedback” section: for each promised activity, enter “done” or “not done” with its reason. On site, the Field tab does the same with one hand, with two large buttons per task. It shows the real day and warns when the schedule is two days old or more; “Report a fact” notes a constraint on the work front or a safety observation in the safety walks register.</li>
+<li>Look at the percent plan complete and the main reason: that is the reason to address the next day.</li>
+<li>Update the registers that moved during the day: permits, safety walks, punch items, deliveries.</li>
+</ol>
+<h3>At each schedule update</h3>
+<ol>
+<li>Data: import the new file; the old one becomes the previous update if you add it.</li>
+<li>Planning: look at the float that has eroded and at the critical path.</li>
+<li>Costs: reload the cost lines; the cost curve gains one point at each data date.</li>
+<li>Simulation: run the finish date simulation again.</li>
+</ol>
+<h3>Before a committee</h3>
+<ol>
+<li>Health: read “Register upkeep”. An empty or stale register distorts the area it feeds.</li>
+<li>Health: export the committee pack, review it, then take the snapshot of this review.</li>
+<li>Registers: export the monthly summary if it is requested.</li>
+</ol>
+<h2>Keeping the registers</h2>
+<p>Each register is kept in two ways: by hand, line by line, or by importing a CSV file.</p>
+<ul>
+<li><strong>By hand</strong>: fill in the entry line under the table, then click the add button. Lists and dates are edited directly in the table.</li>
+<li><strong>By import</strong>: “Empty template” downloads a file with the expected columns. Fill it in your spreadsheet, save it as CSV with a semicolon separator, then click “Import”.</li>
+<li><strong>Your file does not have the template columns?</strong> The tool sees it and proposes a mapping: for each column of the register, the column of your file. Correct it, then “Import with this mapping”. It is remembered for the register: the next file of the same shape is imported directly. This also applies to document lists, site corrections and punch lists; statuses written differently (“IFC”, “closed”) are recognised where possible.</li>
+<li><strong>Import merges, it does not replace.</strong> Lines are recognised by their number or reference: known lines are updated, new ones added, and nothing is deleted. The message gives the number of new, updated, unchanged lines and of lines missing from the file.</li>
+<li><strong>To start from scratch</strong>: “Empty the list”, then confirm.</li>
+<li><strong>Template registers</strong>: Documents, Transmittals, Correspondence and Interfaces can read the template's MDR, transmittal register, correspondence register and interface register, read only. The register becomes a view of that file: correct at source, export, read again. Statuses IFR, IFA, IFC, AB and IFI (for information, never executable) are recognised.</li>
+<li>Give each line a number or a reference. A line with no number is recognised on import only if it is strictly identical.</li>
+</ul>
+<p>To link a register to the schedule, cite the activity code in the column provided: a permit, a document, an order, a risk or an interface that cites a code appears in that activity's sheet and in the checks.</p>
+<h2>Working as a team</h2>
+<p>Entries are kept in your browser and, when the page is opened as an Artifact in Claude, in storage shared by project.</p>
+<ul>
+<li><strong>Sharing</strong>: the page owner shares it from its “Share” menu, with contribution rights. Without that, nobody else can open it.</li>
+<li><strong>The schedule is not shared.</strong> Everyone imports the same file; the registers, however, are common. Two people see the same data if their schedule carries the same project name.</li>
+<li><strong>Simultaneous entries</strong>: before writing, the page reads again what others have entered and merges register by register. A “Merged at …” message appears in the Registers tab. If two people change the same register at the same time, their lines are combined and the register is flagged “to review”.</li>
+<li><strong>Change log</strong> (Data tab): who added, changed or removed which line, and when. The name is the one each person entered: it is a trace, not proof.</li>
+<li><strong>Backup</strong> (Registers tab): “Export a backup” produces a file containing all registers, settings, snapshots and the log. Do it before each committee: a browser can clear its storage.</li>
+<li><strong>Available space</strong> (Registers tab): shared storage is limited to 200 KB per project. A gauge shows the share used; “Export the archive” then “Remove these lines” takes closed lines out of the registers.</li>
+<li><strong>Read-only</strong> (Data tab): to view and export without changing anything, for instance in a committee. It is not a protection: anyone can turn it off.</li>
+<li><strong>Version</strong>: the number and date of the page are shown in the footer. If someone else writes to the same project with a different version, a banner says so: reload the page if yours is the older one.</li>
+<li>Role, name, language, theme and read-only are personal to each user.</li>
+</ul>
+<p><strong>Installable application.</strong> Placed on an https server of your company, the console installs on computer and phone (Data tab, “Application” section) and then works without a network. In that case there is no shared storage: each person keeps their registers on their device and they are exchanged through the backup file. Export a backup before uninstalling.</p>
+<h2>Asking the team for an opinion</h2>
+<p>The Assistant tab offers a “Team opinion”: up to four disciplines, among the nine roles of the console, each read the project status with their grid and end with their red flags. The project manager concludes with a proposed decision.</p>
+<ul>
+<li><strong>Ask for the team's opinion</strong> (page opened in Claude only): the console sends Claude a summary of the project status — status by axis, risks, forty alerts at most, empty registers — and the grid of the chosen roles. The opinion is shown by role and exported in the same formats as the summaries.</li>
+<li><strong>Prepare the file for Claude</strong> (everywhere): the console sends nothing. It produces a text to paste into a Claude conversation where the industrial-project-team skill is active: the full skill then answers.</li>
+<li>Nothing is sent before your click, and the schedule file itself is never sent. The summary sent can be read under “See the project summary used for the opinion”.</li>
+<li>An opinion is a proposal written by an AI from a summary. It is only worth what the registers kept are worth; on safety and contract, it gives points to check, not a conclusion.</li>
+</ul>
+<h2>Supplier contracts</h2>
+<p>The Contracts tab helps you keep the time limits of your supplier contracts. It gives no legal advice: it works on the clauses you enter or approve after the contract is read, and its letters are drafts to be approved by your contract manager.</p>
+<ol>
+<li>Record each contract, then, in the Procurement tab, enter the contract of each order.</li>
+<li>Enter or import the relevant clauses: for each, its subject (delay, non-conformity, variation, claim…), its time limit in days, the starting point of the time limit, the form of notice and the addressee. Leave the time limit empty rather than guessing it.</li>
+<li>Record supplier events. The console proposes some by itself from order milestones not met and factory tests rejected: “Record this event”.</li>
+<li>For each event, the console finds the contract through the order, proposes the clause on the same subject, calculates the due date and prepares the “Draft notice”. Fill in “Notified on” after sending.</li>
+<li>
+<p>When a claim is received, record it with the date of the event relied on. The console gives the reply due date, says whether the claim is possibly late, and prepares an acknowledgement of receipt reserving your rights.</p>
+</li>
+<li>
+<p><strong>“Not checked”</strong>: an event with no contract, no clause or no time limit entered is not “in order”; the console says it could not check.</p>
+</li>
+<li><strong>“Possibly late”</strong> compares dates entered: check them before raising this point.</li>
+<li>The position on the merits of a claim goes into the change orders and claims of the Costs tab, which carry the exposure.</li>
+<li>Draft letters are written in French whatever the interface language.</li>
+</ol>
+<h2>Who enters, who approves: the team and its rights</h2>
+<p>By default, everyone can change everything. In the Data tab, “Team and rights” lets you give each person a <strong>project function</strong>. For each register, the function <strong>proposes</strong>, <strong>approves</strong> or <strong>reads</strong>.</p>
+<ol>
+<li>Give your name and click “Activate, with me as project manager”.</li>
+<li>Add the members, with the name each one gives on their device, and their function.</li>
+<li>Set the <strong>delegations of authority</strong> if needed: the amount above which a change order or a contingency draw-down is approved only by the project manager.</li>
+<li>
+<p>Adjust the rights of a function, register by register, in “Rights by function”. The matrix can be exported as CSV.</p>
+</li>
+<li>
+<p><strong>Proposing</strong>: the entry, change or removal is not applied. It appears under the register, in “To approve”, with its author's name.</p>
+</li>
+<li><strong>Approving or rejecting</strong>: whoever has the right applies the proposal or rejects it. Each decision is recorded in the change log.</li>
+<li>The Overview shows each person what they must approve and what they have proposed.</li>
+<li><strong>Example</strong>: commissioning supervisors propose check sheets, punch items and tests; the commissioning manager approves them; acceptance is proposed by the manager and declared by the project manager.</li>
+<li><strong>Read-only</strong>: the PMO, management and external contractors view and export everything without changing anything. A person whose name is not in the team is also read-only.</li>
+<li>Reserved for the project manager: declaring an acceptance, releasing a bond or a retention, the project profile, the team and restoring a backup.</li>
+<li><strong>Limit</strong>: without signatures, identity is the name given on each device. The console applies the rights; it does not verify who types that name. Everyone can read every page.</li>
+</ol>
+<h2>Disciplines and the company's organisation model</h2>
+<p>The <strong>function</strong> says what a person can do; the <strong>discipline</strong> says on which activities (civil, piping, electrical, insulation…). Both are set in “Team and rights”, under “Company organisation”.</p>
+<ol>
+<li>Declare the company's disciplines, or start from the standard ones.</li>
+<li>Choose where the discipline is read in the schedule: P6 activity code, MS Project custom field (Text1…30), “discipline” or “trade” column of a spreadsheet, WBS level, assigned resource or start of the activity code. “Suggest the rule from the schedule” picks the most likely one.</li>
+<li>Check the mapping between the values read and the disciplines; the console shows how many activities have no discipline.</li>
+<li>
+<p>In the member list, give each person's disciplines. Empty: the whole project.</p>
+</li>
+<li>
+<p>A person tied to disciplines only changes the lines of their disciplines: lines that carry a discipline, or that cite activities of their disciplines. Other lines stay read-only for them.</p>
+</li>
+<li>They <strong>propose</strong> without approving: a function covering the whole project (construction manager, quality, commissioning…) approves. Whole pages (field progress, costs) stay read-only for them.</li>
+<li>Two standard functions serve this case: “Discipline engineer” and “Discipline supervisor or package contractor”. The company can also rename or hide a standard function, and add its own.</li>
+<li>“Export the organisation model” writes a file holding disciplines, rule, mapping, functions, rights and thresholds. Imported on another project of the company, it replaces these settings and keeps the team.</li>
+<li><strong>Limit</strong>: field progress cannot yet be entered discipline by discipline; .mpp files read directly do not carry custom fields (use the XML export).</li>
+</ol>
+<h2>Signatures and central file: rights that hold from one device to the next</h2>
+<p>With <strong>signatures</strong>, each device has a key kept by its browser. Each register travels with the signature of the person who had the right to approve it. A device that receives a register without a valid signature, or signed by someone whose function does not approve it, rejects it and keeps its own version.</p>
+<ol>
+<li>Each member opens Data, "Team and rights", clicks "Create this device's key" and sends their <strong>enrolment code</strong> to the project manager (message, email).</li>
+<li>The project manager pastes the code into the member's row, then compares the <strong>fingerprint</strong> shown with the one the member reads on their device, by voice.</li>
+<li>The project manager clicks "Turn on signatures". The team is then signed by them.</li>
+<li>
+<p>The first time a device receives the signed team, it takes nothing and shows the fingerprint of the project manager who signed it. Compare it with theirs by voice, then accept: the team is adopted at the next synchronisation. A forged file can therefore no longer make a stranger the device's project manager. After that, only a project manager already known to the device can change the team.</p>
+</li>
+<li>
+<p>A <strong>proposal</strong> is signed by its author; a <strong>decision</strong> (approve, reject) by whoever takes it. Decided proposals stay in the list for thirty days, so the decision reaches every device.</p>
+</li>
+<li>Above the <strong>delegation</strong> threshold, a row only passes with the project manager's signature.</li>
+<li>A name typed on a device that does not hold its key only opens read access.</li>
+<li>What is rejected appears under "Rejected on receipt", with the reason, and in the import log.</li>
+<li>If the project manager changes device or loses their key, each member clicks "Forget the team accepted on this device". Two project managers in the team avoid this situation.</li>
+</ol>
+<p>The <strong>shared folder</strong> brings entries together without a server. In "Shared folder and central file", choose a folder the whole team can see (network drive, synchronised OneDrive or SharePoint). Each device drops a file under its own name there and reads the others', every minute and after each entry.</p>
+<ul>
+<li>The <strong>central file</strong> "alidade-…central.json" is written by the project manager's device. It brings everything together and opens like a backup.</li>
+<li>Choosing a folder requires Chrome or Edge on a computer, outside Claude. Elsewhere, "Export my contribution" and "Read a contribution or the central file" do the same job by hand.</li>
+<li>In Claude, the page's shared storage keeps merging entries; signatures apply there in the same way. Both routes can be used together.</li>
+<li>The browser sometimes asks again for permission to write to the folder: click "Resume synchronisation".</li>
+<li><strong>Energy template v2</strong>: choose the project's Planning folder; Alidade opens the Alidade_Synchro subfolder in it and creates it if missing. These files carry the whole project state in clear text, claims, change orders and cash flow included: keep the folder for the project manager and project controls. Another folder is still accepted, with a warning.</li>
+<li><strong>Limits</strong>: signatures hide nothing, everyone reads everything. Photos and the change log are not signed. An older, validly signed version can be replayed. Above the delegation threshold, adding a row is checked, not removing it. Risks, detailed costs, the site and the site diary are signed page by page, not row by row.</li>
+</ul>
+<h2>Engineering, authorisations and requirements to comply with</h2>
+<p>The “Engineering and permits” tab covers the upstream part of the project, before procurement and site. It is read together with the Documents tab, which follows the status of design documents. Two phases match it in the Overview: “Engineering and design” and “Authorisations and permits”.</p>
+<ul>
+<li><strong>Authorisations and permits</strong>: one line per authorisation, with its dates (filing, request for supplements, expected decision, grant, end of appeal period, lapse) and the codes of the activities it governs. An authorisation is treated as secured only after the appeal period has ended.</li>
+<li>The console flags works started or planned within fifteen days without a secured authorisation, a late filing, a request for supplements left unanswered, an overdue decision, an approaching lapse.</li>
+<li><strong>Requirements to comply with</strong>: one line per requirement — those of the authorisations, of the hazard and impact studies, of the contract, of the operator — with an owner, a due date and the reference of the evidence. A requirement “to be complied with during the works” still to be dealt with while the activity has started is flagged, as is a requirement declared met without evidence.</li>
+<li><strong>Design reviews and risk analyses</strong>: actions only, with the document concerned. A document issued for construction while an action remains open is flagged, more strongly for a HAZOP.</li>
+<li>Examination and appeal periods depend on the country and the regime: the console does not know them, it compares the dates you enter. It reads neither the permit nor the application, and does not judge the substance of a HAZOP.</li>
+<li>These registers are set aside by default in the “Unit turnaround” profile; the tab appears with “Complete”, “Construction” or “Commissioning”.</li>
+</ul>
+<h2>Site layout plan</h2>
+<p>In the Day tab, "Add the layout plan" sets an image of the plan (PNG or JPEG; a PDF plan is first saved as an image). Then pick a zone in the "Place a zone on the plan" list and click where it is: its activities of the day are shown there, one shape per contractor. Zones not yet placed stay below, as boxes.</p>
+<ul>
+<li>The image stays on this device, reduced to fit its storage; it is not sent. Zone positions are shared with the project: another device that sets the same plan finds the zones in place.</li>
+<li>The plan is a landmark, it is not read: the console measures neither distances nor footprints.</li>
+</ul>
+<h2>Long projects and MS Project schedules</h2>
+<p>The console was designed on unit turnarounds, which are read in hours. When the schedule spans more than six months, it changes scale by itself.</p>
+<ul>
+<li><strong>Floats</strong> and <strong>durations</strong> are shown in working days ("j"), using the schedule's hours per day; under three days they stay in hours.</li>
+<li><strong>Slips</strong>, <strong>delays</strong> and lead times before a start are shown in calendar days ("j cal.").</li>
+<li><strong>Dates</strong> carry the year, without the time. Labour hours stay in hours.</li>
+<li><strong>Critical activities</strong>: with an MS Project schedule, the console also takes the tasks MS Project itself flags as critical, even when their float is positive. The Data tab reports it in the reading diagnostic.</li>
+<li><strong>Project name</strong>: it is the title given to the project in MS Project, not the name of the exported file.</li>
+<li><strong>Missing data date</strong>: if the file has none, the console says so at the top of the page and proposes the date the schedule was last saved. Confirm or correct it: it is kept on this device for this file.</li>
+<li><strong>Schedule not updated</strong>: an activity whose planned finish has passed without being complete is flagged ("activities past their finish"). Its remaining work is spread from the data date over its remaining duration; load and co-activity are then orders of magnitude.</li>
+<li><strong>Capacities</strong>: when every resource has MS Project's default capacity (100%), often one resource per work package or contractor, the console treats it as not filled in and raises no overload alert.</li>
+<li><strong>.mpp file</strong>: the console reads it directly, for MS Project 2010 to 365, without MS Project. Partial reading: tasks, outline, planned, actual and baseline dates, % complete, links and constraints are read; floats, work hours and calendars are not. Floats are recomputed from the links, without the calendars: critical activities may differ from MS Project's. When possible, the XML export (File, Save As, XML Format) remains more complete.</li>
+<li><strong>Budget without the schedule's codes</strong>: in the Costs tab, each unattached line offers the schedule's outline, chapter by chapter, down to the fourth level (with a P6 file or a spreadsheet: its zones). Pick the matching work package: its progress is then used to compute earned value. The choice is kept with the project.</li>
+</ul>
+<h2>Importing a schedule from Excel</h2>
+<p>The best file remains the export from the scheduling tool: .xer for Primavera P6, .xml for MS Project. When you only have a table, drop it as Excel (.xlsx) or CSV, in the same place.</p>
+<ol>
+<li>Choose the <strong>sheet</strong> if the workbook has several.</li>
+<li>Give the <strong>data date</strong>: a spreadsheet carries none. It is the day on which progress was recorded.</li>
+<li>Check the proposed <strong>columns</strong>. Start and finish are required, with the code or the description. The others are optional: progress, predecessors, float, duration, actual dates, baseline dates, area, hours.</li>
+<li>
+<p>Click “Import this schedule”. The mapping is kept for the next table with the same headings.</p>
+</li>
+<li>
+<p><strong>Predecessors</strong>: “12”, “12FS+2d”, “A100 SS-4h”, separated by semicolons; French abbreviations (FD, DD, FF, DF) are read. With this column, the console recalculates floats and the critical path: they may differ from those of your tool.</p>
+</li>
+<li><strong>Without predecessors</strong>: floats from the table are used if a column gives them; otherwise they are stated as unknown. Dates and progress are still followed.</li>
+<li>The calendar is assumed to be Monday to Friday, eight hours a day (seven days if dates fall on weekends), with the national public holidays of the country chosen at import (France, Belgium, Poland, Spain, Germany). Constraints and resources are not read.</li>
+<li>Optional columns: <strong>Contractor</strong> (or Responsible, Owner), which becomes the contractor rule of the Site tab; <strong>Value</strong> (activity budget), which weights the progress of cost lines attached to an area; <strong>Risks</strong> (LV, HT, PC, EL…), which takes precedence over spotting risks from the words of the description.</li>
+<li>Summary tasks are excluded when the table has an “Outline level” or “Summary” column.</li>
+<li><strong>Files refused</strong>: a .mpp older than MS Project 2010 (save it as XML), a PDF (a drawing, not data), an old .xls.</li>
+</ol>
+<h2>Sending progress back to MS Project, Navisworks and Revit</h2>
+<p>Readiness tab, “Recorded progress and exchanges” section: record what the field did (actual start, progress in %, actual finish) on activities in progress and upcoming starts. The imported schedule does not change: the record goes into a file that the planner opens in their own tool.</p>
+<ul>
+<li><strong>MS Project</strong> (schedule imported from MS Project only): “Export for MS Project” gives an Excel workbook. In MS Project, File, Open, Excel Workbook, then the Import Wizard: “Merge the data into the active project”, merge key <strong>Unique ID</strong>. The steps are in the “Lisez-moi” (read me) sheet. Then set the status date, reschedule the remaining work and export again.</li>
+<li><strong>Checks</strong> before sending: finish before start, dates after the data date or progress below the schedule's are left out and listed in the workbook. A record that the re-imported schedule already contains is marked “Already in the schedule” and can be removed.</li>
+<li><strong>Navisworks TimeLiner</strong>: “Export for Navisworks TimeLiner” gives a CSV (commas, dates YYYY-MM-DD HH:MM) with planned, baseline and actual dates, and the <strong>Alidade state</strong> of each task: Terminé (done), Critique (critical), Front bloqué (workface blocked), En retard (late), En cours (in progress), À venir (to come). In TimeLiner: Data Sources, Add, CSV Import; map “État Alidade” to the task type and create in Configure one type per state with its colour. Attach tasks to objects by rule on a property that carries the activity code.</li>
+<li><strong>Revit</strong>: “Download the Revit kit” gives two shared parameters (Alidade_Code, which the modeller fills in with the activity code or codes, and Alidade_Etat), a script for a Dynamo Python Script node and the steps to follow. “Export the state for Revit” gives the CSV that the script reads to fill Alidade_Etat; a view filter per state colours the model. Exported to IFC, the Alidade_Code property is selected automatically in the Model tab.</li>
+<li><strong>MS Project calendar</strong>: with an XML export, the public holidays and closures of the project calendar are read and applied to the recalculation and the load. Since 0.48.0, the exceptions of a P6 calendar and activity-specific calendars (P6 and MS Project) are read and applied too; the “Calendars” section of the Data tab shows them. Recurring MS Project exceptions are reported, not applied.</li>
+<li>These files are built from the published formats. None of MS Project, Navisworks or Revit was used to test them: try them first on a copy of the schedule or the model.</li>
+</ul>
+<h2>From order to end of warranty</h2>
+<p>The console follows the project from manufacturing to the end of warranty. Set the <strong>project phase</strong> in the Overview: it then brings forward the alerts and registers that matter now, without hiding anything else.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>What you keep</th>
+<th>Where</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Procurement and manufacturing</td>
+<td>Orders and milestones, manufacturing progress, inspections at the supplier's works, factory tests, bonds</td>
+<td>Procurement, Contracts</td>
+</tr>
+<tr>
+<td>Construction and erection</td>
+<td>Permits, isolations, daily log, non-conformities, documents, supplier events</td>
+<td>Day, EHS, Site, Documents</td>
+</tr>
+<tr>
+<td>Completion and commissioning</td>
+<td>Completion milestones, check sheets, systems, tests, performance tests</td>
+<td>Completion</td>
+</tr>
+<tr>
+<td>Handover and warranty</td>
+<td>Acceptances, handover to the operator, defects under warranty, release of bonds and retentions</td>
+<td>Completion, Contracts</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Manufacturing progress</strong>: one line per supply, updated at each report. The date announced by the supplier is compared with the shipment milestone of the order; a report more than thirty days old is flagged.</li>
+<li><strong>Inspections at the supplier's works</strong>: hold points and witness points. A supply shipped with a hold point not released raises a critical alert.</li>
+<li><strong>Bonds and retentions</strong> (Contracts tab): the console warns thirty days before a security still in force expires, and flags one not received by the expected date.</li>
+<li><strong>Performance tests</strong>: guaranteed value, direction (at least or at most), tolerance, measured value. A performance not met points to the penalty clause entered for the contract, if any.</li>
+<li><strong>Acceptances and warranty</strong>: the end of warranty is calculated from provisional acceptance and the duration entered. The console warns sixty days before.</li>
+<li><strong>Defects under warranty</strong>: a defect not notified is flagged, and proposed as an event in the Contracts tab to follow the notice period.</li>
+<li>These registers are set aside by default in the “Unit turnaround” profile: choose “Complete” or “Construction” in the Data tab, or tick them one by one.</li>
+<li>The console compares dates and numbers entered. It reads neither the inspection plan, nor the bond, nor the test report: what it cannot check, it says.</li>
+</ul>
+<h2>Having a contract read</h2>
+<p>At the bottom of the Contracts tab, “Read a contract” has the text of a supplier contract read by Claude. It is a contract analysis to be approved by the contract manager or a lawyer: it is not legal advice.</p>
+<ol>
+<li>Record the contract, select it, then paste its text or open a Word (.docx), PDF or text file.</li>
+<li><strong>Propose the clauses</strong> (page opened in Claude only): Claude picks out the clauses that set a time limit, a form or an addressee. Each proposal shows the contract extract; tick those you keep, they enter the clause register.</li>
+<li><strong>Ask for the contract analysis</strong> of an event or a claim: applicable clauses, time limits and forms, what supports your position, what weakens it, documents to gather, points to check. The analysis is exported like the summaries.</li>
+<li>
+<p><strong>Prepare the file for Claude</strong> (everywhere): the console sends nothing; it produces a text, contract included, for you to paste into a Claude conversation.</p>
+</li>
+<li>
+<p><strong>Verified quotations</strong>: a proposal whose quotation is not found word for word in the text is discarded, and the number discarded is shown. That proves the clause exists, not that its reading is right.</p>
+</li>
+<li>A time limit is kept only if its number appears in the quoted passage; otherwise it stays empty, “Not read”.</li>
+<li>The contract text stays in the page: it is neither saved nor shared, and is sent to Claude only on your click.</li>
+<li><strong>PDF</strong>: the text is extracted by the console. A scanned PDF is an image: it is not read, run it through character recognition first. A password-protected PDF is not read either. The order of columns and tables may differ from the page; repeated headers and footers are removed. Check the beginning of the loaded text.</li>
+<li>A very long contract is read in several passes; beyond about 240,000 characters, the console says what is not read. With a Word file using automatic numbering, check the clause numbers.</li>
+<li>The governing law, case law, amendments not supplied and exchanges between the parties are not taken into account.</li>
+</ol>
+<h2>Personal data</h2>
+<p>Alidade is not a personnel register. What it keeps about people is limited to the name each person declares, the persons in charge named in the registers, inductions and authorisations, and evening feedback by company.</p>
+<ul>
+<li><strong>Do not enter</strong>: no victim's name, no medical detail, no judgement on a person. For an incident, describe the fact, the place and the company. The statutory accident register is kept elsewhere.</li>
+<li><strong>Retention period</strong> (Data tab): choose 3 months, 6 months, 1 year or 2 years. The tool counts what exceeds this period in the change log, the import log, evening feedback and acknowledged or dismissed alerts whose date has passed; “Purge” removes them after confirmation. The purge is never automatic; a discreet alert reminds you when the period is exceeded.</li>
+<li><strong>Archive without names</strong> (Registers tab): tick “Without the names of people” before “Export the archive”; persons in charge, owners and authors are removed from the file, companies remain.</li>
+<li>A backup exported before a purge still contains what was removed: deleting it is up to you. Your company's obligations regarding personal data remain yours; the tool does not fulfil them for you.</li>
+</ul>
+<h2>Reading the alerts</h2>
+<p>An alert gives a finding and two courses of action; it decides nothing for you.</p>
+<ul>
+<li><strong>Three severities</strong>: critical, serious, attention. Alerts that cite the same activity are grouped into one cause; at equal severity, safety comes first.</li>
+<li><strong>“Not checked”</strong>: an empty register is never read as “all is well”. With no permit in the register, the tool says it could not check permits, not that they are in order.</li>
+<li><strong>Acknowledge</strong>: this button removes a cause from the list of the day for three days, under your name. It corrects nothing: the alert stays in the full list and comes back when the period ends.</li>
+<li><strong>Dismiss with a reason</strong>: for an alert the team has decided to own, for 7, 30 or 90 days (7 days at most for a critical alert). The reason and your name are required; they appear, with the end date, in the “Dismissed alerts” section of the committee pack. When the period ends, the alert comes back. A safety alert is not dismissed alone: a second name is required, and it is read at the morning brief for as long as it is dismissed.</li>
+<li><strong>Activity sheet</strong>: click an activity code to see together its schedule data, contractor, hazards, workface, permits, documents, order, interfaces and evening feedback. Clicking an order number likewise opens the order sheet.</li>
+<li><strong>Search</strong>: the “Search” field, at the top of the page, finds a number, a reference or a name in the schedule and all registers.</li>
+<li><strong>My actions</strong> (Summary): everything with an owner or a due date, across all registers, filtered on your name. Lateness is counted at the data date when it is past, like the indicators, otherwise at today's date; a due date is late only from the next day.</li>
+<li><strong>Team workload</strong> (Summary, under “My actions”): one row per owner with their open, overdue and undated actions, most overdue first, and a row for actions with no owner. Click a name to filter the list on that person. “Chase up” prepares that owner's email: their overdue actions (with days overdue), then due and undated ones, asking for an update and a new date for the overdue ones. It opens in your mail app, addressed if the owner has an address in the address book; read it before sending. <strong>Address book</strong>: “Address” column of the same table, or the email's “To” field, one or more addresses separated by a comma. It stays on this computer, in this browser: it goes neither into the project file, nor into the shared folder, nor into the exports. Export it as CSV to use it elsewhere. The same list goes into the dataset (“Actions de l'équipe” sheet) and into the Power BI page of the same name.</li>
+<li><strong>Project manager view</strong> (Summary, “Project manager” role): overall schedule (finish, critical path, summary Gantt by WBS level 1 or 2 with the baseline, progress, critical groups, milestones and the data date, then upcoming milestones and their variance to the baseline), overall finances (budget, committed, actual, estimate at completion including the exposure of open variations, contingency, cash flow) and overall EHS with the accident pyramid, for the month and to date. An empty register shows as “Not checked”, never as zero.</li>
+<li><strong>Monthly reports</strong> (same place): the management report is internal; the client report is built from an allow-list, without contingency, margin, estimate at completion, claims or internal risks. Alidade checks the amounts before export and blocks it if an internal figure is found. The client report is marked DRAFT and carries a non-waiver clause: review and sign it before sending.</li>
+<li><strong>High-risk activities</strong>: they are detected by keywords in the description. This classification is corrected by hand in the EHS tab, activity by activity.</li>
+<li><strong>Thresholds</strong>: all thresholds can be set in the Data tab, “Settings” section, each next to its default value. They are orders of magnitude to adapt to your project.</li>
+</ul>
+<h2>What you can export</h2>
+<p>Key indicators (Summary), status rules: SPI and CPI on target at 0.95 or more, to watch from 0.85 to 0.95, off target below; finish slippage on target at 0 days, to watch up to 15 days; estimate at completion on target at or below the current budget, to watch up to 5 % above; progress to watch up to 5 points below plan; weekly meetings on target at 100 % held, to watch from 75 %. Counters whose target is zero are to watch at the first gap and off target beyond a share of their population: more than a quarter of open actions or open non-conformities late, more than a tenth of tracked documents late for issue. Safety has no to-watch zone: a lost-time accident, a missing permit or a missing isolation is off target. Without data, an indicator is “not measured”.</p>
+<p>Each export is a file downloaded to your computer; nothing is sent to a third party. Documents are to be reviewed before circulation.</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Tab</th>
+<th>Format</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Daily summary by area, D to D+5</td>
+<td>Day</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Key indicators</td>
+<td>Summary</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Meeting and action tracking</td>
+<td>Meetings</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Monthly review pack</td>
+<td>Meetings</td>
+<td>Printable page, Word, Excel, PowerPoint or email</td>
+</tr>
+<tr>
+<td>Morning brief</td>
+<td>Day</td>
+<td>Printable page, Word, Excel, PowerPoint or email</td>
+</tr>
+<tr>
+<td>Evening feedback</td>
+<td>Day</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Three-week plan by contractor</td>
+<td>Day</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Committee pack</td>
+<td>Health</td>
+<td>Printable page, Word, Excel, PowerPoint or email</td>
+</tr>
+<tr>
+<td>Monthly summary</td>
+<td>Registers</td>
+<td>Printable page, Word, Excel, PowerPoint, email or CSV</td>
+</tr>
+<tr>
+<td>Monthly management or client report</td>
+<td>Summary, “Project manager” role</td>
+<td>Printable page, Word, Excel, PowerPoint or email</td>
+</tr>
+<tr>
+<td>Draft notification letter</td>
+<td>Registers, events to notify</td>
+<td>Text</td>
+</tr>
+<tr>
+<td>Project backup</td>
+<td>Registers</td>
+<td>Backup file</td>
+</tr>
+<tr>
+<td>Each register</td>
+<td>Its own tab</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Alerts, import log, change log, settings</td>
+<td>Data</td>
+<td>CSV</td>
+</tr>
+<tr>
+<td>Dataset: all the tables</td>
+<td>Data</td>
+<td>Excel workbook, readable by Power BI</td>
+</tr>
+<tr>
+<td>Power BI project: eight pages, including team actions</td>
+<td>Data</td>
+<td>Power BI Desktop projects (.pbip) in French and English, with the workbook</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li><strong>Choosing the format</strong>: next to the “Export the summary”, “Export the committee pack” and “Export the brief” buttons, the “Format” list offers the printable page, Word, Excel, PowerPoint or email. The choice is kept on your device.</li>
+<li><strong>Email</strong>: the tool sends nothing. It shows the subject and the text, with “Open in the mail application” and “Copy the text”. If the text is long, the link carries only its beginning: paste the full text.</li>
+<li><strong>Spreadsheet and Power BI</strong> (Data tab): “Export the dataset” produces a workbook with one sheet per table, even empty (activities, alerts, risks, each register, costs, series by data date), with typed dates and numbers. To refresh a report, export the file again to the same place under the same name.</li>
+<li><strong>Power BI project</strong> (Data tab): “Export the Power BI project” writes the workbook and two Power BI Desktop projects (.pbip) that read it, “Alidade Tableau de bord” in French and “Alidade Dashboard” in English: summary, schedule, costs and cash flow, risks, alerts and actions, HSE, procurement and completion. First enter the folder where you keep the project on this computer: the workbook path is then set in Power BI; otherwise refresh stops on what to do (Home &gt; Transform data &gt; Edit parameters, CheminFichierAlidade), where you paste the path of the workbook or of its folder. In Edge, Chrome and the desktop application you choose that folder and everything is written there; elsewhere an archive arrives, to unzip before opening the .pbip. Open the .pbip, then Refresh. Exporting the project again rebuilds it: what you changed in Power BI in that folder is replaced.</li>
+</ul>
+<p>The draft letter takes the facts from the line and leaves in brackets what only your contract says: clause, addressee, form of notice. It is drafted in French whatever the interface language.</p>
+<h2>Known limits</h2>
+<p>Alidade helps you read a schedule; it is not a system of record: the source tool remains the reference for dates and float.</p>
+<ul>
+<li><strong>No real client file has been tested yet.</strong> The P6 and MS Project readers are verified on small hand-written files and on a synthetic schedule of 20,000 activities. A real export may reveal unforeseen cases: read the “File understood” line and the reader remarks.</li>
+<li>Merging of simultaneous entries has been tested with simulated storage, not yet by several people in the real page. In a register changed by two people at once, a line removed by one may come back through the other.</li>
+<li>The schedule and the model are not kept: they are imported again each time the page is opened.</li>
+<li>The tool reads neither your contract, nor your completion database, nor your document management system: these registers are entered by hand or imported as CSV.</li>
+<li>Online weather could not be verified from the development environment; manual entry and CSV import work.</li>
+<li>Simulations give orders of magnitude. The cost curve is only as good as the regularity of your updates, because the tool does not know the date of each expense.</li>
+<li>The names entered are not verified.</li>
+<li>The Word, Excel and PowerPoint files were opened with LibreOffice, not with Microsoft Office. Exported documents are plain: text and tables, no charts.</li>
+<li>The Power BI project was opened and refreshed in Power BI Desktop on the dataset of a test project. At each change of the tool, its model is read by Microsoft's Tabular library and its files by the schemas Microsoft publishes; the rendering of the pages is not checked automatically. Text typed by users (descriptions, alerts, risks, areas) stays in its language in the English version.</li>
+<li>The column mapping proposes from the headings; it does not guess the content. Check it before importing.</li>
+<li>The version warning only works with shared storage, and only when someone writes.</li>
+<li>The Field screen relies on the phone's date. The second name of a dismissed safety alert is declared, like the first.</li>
+<li>The English version has not been reviewed by a native-speaking practitioner.</li>
+</ul></main></body></html>
