@@ -54,6 +54,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 </tr>
 <tr>
 <td>Pilotage</td>
+<td>Gouvernance et risques</td>
+<td>Lire l'exposition (carte 5 × 5, niveaux, états), revoir les risques, régulariser les acceptations, faire trancher les décisions qui bloquent, traiter les problèmes, valider la politique de cotation</td>
+</tr>
+<tr>
+<td>Pilotage</td>
 <td>Réunions</td>
 <td>Suivre chaque semaine les réunions de projet et de chantier et leurs actions ; préparer la revue mensuelle (calendrier, pièces, revue PMO, ordre du jour, dossier)</td>
 </tr>
@@ -198,6 +203,19 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <li>Donnez un numéro ou une référence à chaque ligne. Une ligne sans numéro n'est reconnue à l'import que si elle est strictement identique.</li>
 </ul>
 <p>Pour relier un registre au planning, citez le code de l'activité dans la colonne prévue : un permis, un document, une commande, un risque ou une interface qui cite un code apparaît dans la fiche de cette activité et dans les contrôles.</p>
+<h2>Gouvernance et risques</h2>
+<p>L'onglet Gouvernance et risques (famille Pilotage) rassemble ce qu'un comité doit voir et trancher. Les risques et les décisions se saisissent dans l'onglet Registres ; ici, on les lit et on agit.</p>
+<ul>
+<li><strong>Politique de cotation</strong> : repères de niveau (par défaut, majeur dès 15 et significatif dès 8 sur 25), fréquence de revue par niveau, et qui accepte chaque niveau (propriétaire du risque, chef de projet, direction). Tant que le chef de projet ne l'a pas validée, la page l'annonce comme grille par défaut. Chaque enregistrement crée une version datée ; un risque coté sous d'autres repères est signalé « à recoter ».</li>
+<li><strong>Cycle de vie</strong> : brouillon, ouvert, en traitement, sous surveillance, accepté, clos, retiré. Clos et retiré sortent du registre ouvert. Un risque accepté reste une menace : il compte dans l'EMV et la simulation, sans action attendue.</li>
+<li><strong>Revue</strong> : la prochaine revue est la date saisie, sinon la dernière revue plus la fréquence du niveau. « Revu » la note à la date d'état. Un risque non coté se revoit au rythme du majeur.</li>
+<li><strong>Acceptation</strong> : un risque accepté porte le nom et l'autorité de qui l'accepte. Une acceptation donnée sous l'autorité que demande son niveau remonte en alerte « hors délégation ».</li>
+<li><strong>Décisions qui bloquent</strong> : une décision liée aux activités qu'elle bloque prend sa date de besoin dans le planning, démarrage moins délai de mise en œuvre. En retard, elle remonte en alerte ; au-delà de la marge de l'activité, avec une estimation des jours sur la fin du projet. Une décision a un seul signataire.</li>
+<li><strong>Problèmes</strong> : le risque qui s'est produit (bouton « Le risque s'est produit » dans sa fiche) ou le fait imprévu. Un problème à notifier au contrat se consigne en un clic aux événements à notifier, où court le délai du contrat.</li>
+<li><strong>Carte 5 × 5</strong> : résiduel (après traitement s'il est coté) ou avant traitement ; un clic sur une case filtre la liste des risques.</li>
+<li><strong>Dossier de comité</strong> : la rubrique « Décisions et gouvernance » reprend les décisions à trancher, les revues en retard, les acceptations à régulariser, les problèmes ouverts et la version de la politique.</li>
+</ul>
+<p>« Sur la fin » est une approximation : le glissement de l'activité bloquée au-delà de sa marge totale, sans recalcul du réseau.</p>
 <h2>Travailler à plusieurs</h2>
 <p>Les saisies sont gardées dans votre navigateur et, quand la page est ouverte comme Artifact dans Claude, dans un stockage partagé par projet.</p>
 <ul>
@@ -541,6 +559,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <li><strong>Courriel</strong> : l'outil n'envoie rien. Il affiche l'objet et le texte, avec « Ouvrir dans la messagerie » et « Copier le texte ». Si le texte est long, le lien n'en porte que le début : collez le texte complet.</li>
 <li><strong>Tableur et Power BI</strong> (onglet Données) : « Exporter le jeu de données » produit un classeur avec une feuille par table, même vide (activités, alertes, risques, chaque registre, coûts, séries par date d'état), dates et nombres typés. Pour actualiser un rapport, exportez de nouveau le fichier au même endroit sous le même nom.</li>
 <li><strong>Projet Power BI</strong> (onglet Données) : « Exporter le projet Power BI » écrit le classeur et deux projets Power BI Desktop (.pbip) qui le lisent, « Alidade Tableau de bord » en français et « Alidade Dashboard » en anglais : synthèse, planning, coûts et trésorerie, risques, alertes et actions, HSE, achats et achèvement. Indiquez d'abord le dossier où vous rangez le projet sur ce poste : le chemin du classeur est alors renseigné dans Power BI ; sinon, l'actualisation s'arrête sur la manipulation à faire (Accueil &gt; Transformer les données &gt; Modifier les paramètres, CheminFichierAlidade), où se colle le chemin du classeur ou de son dossier. Dans Edge, Chrome et l'application de bureau, vous choisissez ce dossier et tout y est écrit ; ailleurs, une archive arrive, à décompresser avant d'ouvrir le .pbip. Ouvrez le .pbip, puis Actualiser. Un nouvel export du projet le recrée : ce que vous avez changé dans Power BI dans ce dossier est remplacé.</li>
+<li><strong>Famille de skills</strong> (onglet Données) : « Lire des fichiers de la famille » prend project-team.json, la codification du skill index-projet et le fichier d'avancement du skill avancement-projet. La console ne les réécrit jamais ; elle en garde un résumé sur ce poste. Elle signale l'avancement affirmé sans pièce, l'écart entre le planning et l'avancement démontré, les activités hors du WBS, les lignes de coût hors codification et une phase différente, reprend sur demande la convention de numérotation et la phase, et affiche ce qui diffère des conventions de la famille sans rien changer d'office.</li>
 </ul>
 <p>Le projet de courrier reprend les faits de la ligne et laisse entre crochets ce que seul votre contrat dit : article, destinataire, forme d'envoi. Il est rédigé en français quelle que soit la langue de l'interface.</p>
 <h2>Limites à connaître</h2>

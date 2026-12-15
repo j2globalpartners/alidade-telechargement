@@ -54,6 +54,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 </tr>
 <tr>
 <td>Steering</td>
+<td>Governance and risks</td>
+<td>Read the exposure (5 × 5 map, levels, statuses), review risks, regularise acceptances, get blocking decisions made, deal with issues, validate the risk rating policy</td>
+</tr>
+<tr>
+<td>Steering</td>
 <td>Meetings</td>
 <td>Track project and site meetings and their actions every week; prepare the monthly review (schedule, contents, PMO review, agenda, pack)</td>
 </tr>
@@ -198,6 +203,19 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <li>Give each line a number or a reference. A line with no number is recognised on import only if it is strictly identical.</li>
 </ul>
 <p>To link a register to the schedule, cite the activity code in the column provided: a permit, a document, an order, a risk or an interface that cites a code appears in that activity's sheet and in the checks.</p>
+<h2>Governance and risks</h2>
+<p>The Governance and risks tab (Steering group) gathers what a committee must see and decide. Risks and decisions are entered in the Registers tab; here you read them and act.</p>
+<ul>
+<li><strong>Risk rating policy</strong>: level thresholds (by default, major from 15 and significant from 8 out of 25), review frequency per level, and who accepts each level (risk owner, project manager, management). Until the project manager validates it, the page shows it as the default grid. Each save creates a dated version; a risk rated under other thresholds is flagged “to re-rate”.</li>
+<li><strong>Lifecycle</strong>: draft, open, treatment in progress, monitoring, accepted, closed, withdrawn. Closed and withdrawn leave the open register. An accepted risk remains a threat: it counts in the EMV and the simulation, with no action expected.</li>
+<li><strong>Review</strong>: the next review is the date entered, otherwise the last review plus the level's frequency. “Reviewed” records it at the data date. An unrated risk is reviewed at the pace of a major one.</li>
+<li><strong>Acceptance</strong>: an accepted risk carries the name and authority of who accepts it. An acceptance given below the authority its level requires raises a “beyond delegated authority” alert.</li>
+<li><strong>Blocking decisions</strong>: a decision linked to the activities it blocks takes its need date from the schedule, start less implementation lead time. When late, it raises an alert; beyond the activity's float, with an estimate of the days on project completion. A decision has one signatory.</li>
+<li><strong>Issues</strong>: the risk that happened (“The risk has happened” button in its form) or the unforeseen fact. An issue to notify under the contract is recorded in one click in the notifiable events, where the contract deadline runs.</li>
+<li><strong>5 × 5 map</strong>: residual (after treatment if rated) or before treatment; clicking a cell filters the risk list.</li>
+<li><strong>Committee pack</strong>: the “Decisions and governance” section lists the decisions to make, overdue reviews, acceptances to regularise, open issues and the policy version.</li>
+</ul>
+<p>“On completion” is an approximation: the slip of the blocked activity beyond its total float, without recalculating the network.</p>
 <h2>Working as a team</h2>
 <p>Entries are kept in your browser and, when the page is opened as an Artifact in Claude, in storage shared by project.</p>
 <ul>
@@ -541,6 +559,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{border-bottom:1px
 <li><strong>Email</strong>: the tool sends nothing. It shows the subject and the text, with “Open in the mail application” and “Copy the text”. If the text is long, the link carries only its beginning: paste the full text.</li>
 <li><strong>Spreadsheet and Power BI</strong> (Data tab): “Export the dataset” produces a workbook with one sheet per table, even empty (activities, alerts, risks, each register, costs, series by data date), with typed dates and numbers. To refresh a report, export the file again to the same place under the same name.</li>
 <li><strong>Power BI project</strong> (Data tab): “Export the Power BI project” writes the workbook and two Power BI Desktop projects (.pbip) that read it, “Alidade Tableau de bord” in French and “Alidade Dashboard” in English: summary, schedule, costs and cash flow, risks, alerts and actions, HSE, procurement and completion. First enter the folder where you keep the project on this computer: the workbook path is then set in Power BI; otherwise refresh stops on what to do (Home &gt; Transform data &gt; Edit parameters, CheminFichierAlidade), where you paste the path of the workbook or of its folder. In Edge, Chrome and the desktop application you choose that folder and everything is written there; elsewhere an archive arrives, to unzip before opening the .pbip. Open the .pbip, then Refresh. Exporting the project again rebuilds it: what you changed in Power BI in that folder is replaced.</li>
+<li><strong>Skill family</strong> (Data tab): “Read skill-family files” takes project-team.json, the coding of the index-projet skill and the progress file of the avancement-projet skill. The console never rewrites them; it keeps a summary on this device. It flags progress claimed without evidence, a gap between the schedule and the demonstrated progress, activities outside the WBS, cost lines outside the coding and a different phase, takes over the numbering convention and the phase on request, and shows where it differs from the family conventions without changing anything on its own.</li>
 </ul>
 <p>The draft letter takes the facts from the line and leaves in brackets what only your contract says: clause, addressee, form of notice. It is drafted in French whatever the interface language.</p>
 <h2>Known limits</h2>
