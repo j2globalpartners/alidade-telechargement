@@ -77,6 +77,7 @@ h3{font-size:19px;margin:0 0 6px}
 details{background:var(--surf);border:1px solid var(--trait);border-radius:10px;padding:0 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details p{margin:0 0 14px;color:var(--doux)}
+details ul{margin:0 0 14px;padding-left:20px;color:var(--doux)}details li{margin-bottom:6px}
 footer{background:#10242c;color:#c8d6da;font-size:14px}
 footer a{color:#9fd3dc}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -93,6 +94,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#fonctions">What it does</a>
     <a href="#telecharger">Download</a>
     <a href="#claude">Claude</a>
+    <a href="#nouveautes">What's new</a>
     <a href="#questions">FAQ</a>
     <a href="#retours">Feedback</a>
     <a href="../conditions.html">Terms</a>
@@ -219,18 +221,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band" id="questions"><div class="wrap">
+<section class="band" id="nouveautes"><div class="wrap">
+  <h2>What's new</h2>
+  <p class="intro">What changed since version 0.51.0. Versions 0.52.0 and 0.54.0 had no public installer: everything they bring is in 0.55.0. The full list, version by version, is in the console's Notice tab.</p>
+  <details open><summary>0.55.0 · 15 December 2026 · completion dossier and change requests</summary><ul>
+    <li><strong>Completion dossier by system</strong> (Completion tab): expected, received and approved documents by section (quality release certificate, inspection and test plans, check sheets, welding, non-conformances, CE marking, outstanding work). Alerts when a certificate is signed with an open non-conformance, when a final STOC has no certificate, or when a system is handed over with an incomplete dossier.</li>
+    <li><strong>Design change requests</strong> (Documents tab): subject, reason, affected documents and systems, effect on cost, time and quality, a single decision-maker. A change with an effect but no contractual event is flagged and can be logged in one click. A document not reissued 30 days after approval is also flagged.</li>
+    <li><strong>Procurement</strong>: new hold point "end-of-manufacturing dossier" before shipping. Factory tests notified late to the client are flagged.</li>
+  </ul></details>
+  <details><summary>0.54.0 · cables and erection work packs</summary><ul>
+    <li><strong>Cable register</strong> (Completion tab): from pulling to testing, progress in metres and terminated ends by system and area, with its S-curve.</li>
+    <li>Alerts: cable terminated for more than 10 days without an insulation test, provisional STOC signed with cables not terminated.</li>
+    <li><strong>Erection work packs</strong> (Readiness tab): a pack handed to the erector with a document that is not approved for construction is raised as critical.</li>
+  </ul></details>
+  <details><summary>0.53.0 · system handover</summary><ul>
+    <li><strong>System handover</strong>: civil works (CTO) and equipment (MHO) handover, joint walkdown, provisional then final STOC, in a table by system.</li>
+    <li>Alerts: erection started without handover, provisional STOC with an A punch item, outstanding work overdue, takeover without a final STOC.</li>
+    <li><strong>Documents</strong>: revisions without I or O, "as built" required at takeover, checking and approval signatures by document type.</li>
+  </ul></details>
+  <details><summary>0.52.0 · governance and risks</summary><ul>
+    <li><strong>Governance tab</strong> for the steering committee: 5 × 5 risk map, risks due for review, decisions holding up the schedule, open issues.</li>
+    <li>A risk that occurs becomes an issue. A risk acceptance is checked against the delegation of authority, and each decision has a single signatory.</li>
+    <li>The console reads the files produced by the project's Claude skills (team, codification, progress) without rewriting them, and flags discrepancies.</li>
+  </ul></details>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
   <h2>Frequently asked questions</h2>
   <details><summary>Is my schedule sent anywhere?</summary><p>No. Everything is computed on your computer, in the page or the application. The only network call is the weather forecast in the day view (Open-Meteo service), which you trigger and which receives only the site coordinates.</p></details>
   <details><summary>Which schedules can it read?</summary><p>Primavera P6 XER exports, MS Project XML, MS Project 2010 to 365 .mpp files (partial reading), and Excel or CSV tables. The Data tab says what share of the file was understood.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, including for professional use within your organisation. See the <a href="../conditions.html">terms of use</a> (in French, the only binding version; draft under legal review).</p></details>
   <details><summary>Where is the user guide?</summary><p>In the console, Guide tab, once the interface is in English. You can also read it here as a <a href="user-guide.html">web page</a>.</p></details>
   <details><summary>Does this site measure visits?</summary><p>Yes, anonymously, with GoatCounter: no cookie, no IP address kept, no tracking from page to page. Only page views and clicks on the download buttons are counted. The console itself measures nothing.</p></details>
-  <details><summary>How do I get new versions?</summary><p>Come back to this page: each version is published here with its release notes. Automatic updates for the Windows application will come later.</p></details>
+  <details><summary>How do I get new versions?</summary><p>Come back to this page: each version is published here with its <a href="#nouveautes">release notes</a>. Automatic updates for the Windows application will come later.</p></details>
   <details><summary>Is the source code open?</summary><p>No. Alidade is free but proprietary software published by J2 Global Partners. Third-party components and their licences are listed in the <a href="../console/MENTIONS-TIERCES.md">third-party notices</a>.</p></details>
 </div></section>
 
-<section class="band alt" id="retours"><div class="wrap">
+<section class="band" id="retours"><div class="wrap">
   <h2>Your feedback moves the tool forward</h2>
   <p class="intro">A schedule read wrongly, an alert that makes no sense on your site, a feature you miss: tell us. For a file read wrongly, attach the “anonymised reading report” from the Data tab: it describes the structure of the schedule with no description, code or name.</p>
   <div class="cta">

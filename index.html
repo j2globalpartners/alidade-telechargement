@@ -77,6 +77,7 @@ h3{font-size:19px;margin:0 0 6px}
 details{background:var(--surf);border:1px solid var(--trait);border-radius:10px;padding:0 18px;margin-bottom:10px}
 summary{cursor:pointer;font-weight:600;padding:14px 0;min-height:44px}
 details p{margin:0 0 14px;color:var(--doux)}
+details ul{margin:0 0 14px;padding-left:20px;color:var(--doux)}details li{margin-bottom:6px}
 footer{background:#10242c;color:#c8d6da;font-size:14px}
 footer a{color:#9fd3dc}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
@@ -93,6 +94,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a href="#fonctions">Ce qu'il fait</a>
     <a href="#telecharger">Télécharger</a>
     <a href="#claude">Claude</a>
+    <a href="#nouveautes">Nouveautés</a>
     <a href="#questions">Questions</a>
     <a href="#retours">Retours</a>
     <a href="conditions.html">Conditions</a>
@@ -219,18 +221,43 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band" id="questions"><div class="wrap">
+<section class="band" id="nouveautes"><div class="wrap">
+  <h2>Quoi de neuf</h2>
+  <p class="intro">Ce qui a changé depuis la version 0.51.0. Les versions 0.52.0 et 0.54.0 n'ont pas eu d'installeur public : tout ce qu'elles apportent est dans la 0.55.0. La liste complète, version par version, est dans l'onglet Notice de la console.</p>
+  <details open><summary>0.55.0 · 15 décembre 2026 · conformité et modifications</summary><ul>
+    <li><strong>Dossier de conformité par système</strong> (onglet Achèvement) : pièces attendues, reçues et validées par rubrique (certificat de libération, plans d'inspection, fiches de contrôle, soudage, non-conformités, marquage CE, travaux restants). Alerte si un certificat est signé avec une non-conformité ouverte, si un STOC final n'a pas de certificat, ou si un système est réceptionné avec un dossier incomplet.</li>
+    <li><strong>Demandes de modification de conception</strong> (onglet Documents) : objet, motif, documents et systèmes touchés, effets sur le coût, le délai et la qualité, un seul décideur. Une modification qui a un effet sans événement contractuel est signalée et se consigne en un clic. Un document non réémis 30 jours après l'approbation est aussi signalé.</li>
+    <li><strong>Achats</strong> : nouveau point d'arrêt « dossier de fin de fabrication » avant l'expédition. Les essais en usine notifiés en retard au client sont signalés.</li>
+  </ul></details>
+  <details><summary>0.54.0 · câbles et paquets de travaux</summary><ul>
+    <li><strong>Registre des câbles</strong> (onglet Achèvement) : du tirage aux essais, avancement en mètres et en extrémités raccordées par système et par zone, avec sa courbe en S.</li>
+    <li>Alertes : câble raccordé depuis plus de 10 jours sans essai d'isolement, STOC provisoire signé avec des câbles non raccordés.</li>
+    <li><strong>Paquets de travaux de montage</strong> (onglet Préparation) : un paquet remis au monteur avec un document qui n'est pas bon pour exécution remonte en critique.</li>
+  </ul></details>
+  <details><summary>0.53.0 · remise par système</summary><ul>
+    <li><strong>Remise par système</strong> : remise du génie civil (CTO) et du matériel (MHO), visite contradictoire, STOC provisoire puis final, dans un tableau par système.</li>
+    <li>Alertes : montage commencé sans remise, STOC provisoire avec une réserve A, travaux restants hors délai, réception sans STOC final.</li>
+    <li><strong>Documents</strong> : indices sans I ni O, « tel que construit » exigé à la réception, visas de vérification et d'approbation selon le type de document.</li>
+  </ul></details>
+  <details><summary>0.52.0 · gouvernance et risques</summary><ul>
+    <li><strong>Onglet Gouvernance</strong> pour le comité : carte des risques 5 × 5, risques à revoir, décisions qui bloquent le planning, problèmes ouverts.</li>
+    <li>Un risque réalisé devient un problème. Une acceptation de risque est contrôlée contre la délégation, et chaque décision a un seul signataire.</li>
+    <li>La console lit les fichiers produits par les skills Claude du projet (équipe, codification, avancement) sans les réécrire, et signale les écarts.</li>
+  </ul></details>
+</div></section>
+
+<section class="band alt" id="questions"><div class="wrap">
   <h2>Questions fréquentes</h2>
   <details><summary>Mon planning est-il envoyé quelque part ?</summary><p>Non. Tout se calcule sur votre poste, dans la page ou l'application. Le seul appel réseau est la prévision météo de la vue du jour (service Open-Meteo), que vous déclenchez et à laquelle seules les coordonnées du site sont envoyées.</p></details>
   <details><summary>Quels plannings sont lus ?</summary><p>Les exports XER de Primavera P6, les XML de MS Project, les fichiers .mpp de MS Project 2010 à 365 en lecture partielle, et les tableaux Excel ou CSV. L'onglet Données dit quelle part du fichier a été comprise.</p></details>
   <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, y compris pour un usage professionnel au sein de votre organisation. Les conditions sont sur la page <a href="conditions.html">Conditions d'utilisation</a>.</p></details>
   <details><summary>Où est la notice ?</summary><p>Dans la console, onglet Notice, aussi ouvert directement par <a href="console/#notice">ce lien</a>. Vous pouvez aussi la lire ici en <a href="notice.html">version page</a>.</p></details>
   <details><summary>Ce site mesure-t-il ses visites ?</summary><p>Oui, de façon anonyme, avec GoatCounter : ni cookie, ni adresse IP conservée, ni suivi d'une page à l'autre. Seuls sont comptés les pages vues et les clics sur les boutons de téléchargement. La console elle-même ne mesure rien.</p></details>
-  <details><summary>Comment recevoir les nouvelles versions ?</summary><p>Revenez sur cette page : chaque version y est publiée avec ses nouveautés. La mise à jour automatique de l'application Windows viendra plus tard.</p></details>
+  <details><summary>Comment recevoir les nouvelles versions ?</summary><p>Revenez sur cette page : chaque version y est publiée avec ses <a href="#nouveautes">nouveautés</a>. La mise à jour automatique de l'application Windows viendra plus tard.</p></details>
   <details><summary>Le code source est-il ouvert ?</summary><p>Non. Alidade est un logiciel gratuit mais propriétaire, édité par J2 Global Partners. Les composants de tiers et leurs licences sont listés dans les <a href="console/MENTIONS-TIERCES.md">mentions tierces</a>.</p></details>
 </div></section>
 
-<section class="band alt" id="retours"><div class="wrap">
+<section class="band" id="retours"><div class="wrap">
   <h2>Vos retours font avancer l'outil</h2>
   <p class="intro">Un planning mal lu, une alerte qui n'a pas de sens sur votre chantier, une fonction qui vous manque : dites-le. Pour un fichier mal lu, joignez le « rapport de lecture anonymisé » de l'onglet Données : il décrit la structure du planning sans libellé, code ni nom.</p>
   <div class="cta">
