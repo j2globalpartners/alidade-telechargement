@@ -109,7 +109,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a class="btn plein console" href="console/" data-goatcounter-click="console-en-ligne">Ouvrir la console en ligne</a>
     <a class="btn creux" href="#telecharger">Télécharger pour Windows</a>
   </div>
-  <small>Aussi en <a href="#telecharger" style="color:#fff">fichier HTML hors ligne et dans Claude</a> · gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.57.0 du 17 décembre 2026</small>
+  <small>Aussi en <a href="#telecharger" style="color:#fff">fichier HTML hors ligne et dans Claude</a> · gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.58.0 du 17 décembre 2026</small>
   <div class="visee">
     <div class="fenetre"><div class="barre" aria-hidden="true"><i></i><i></i><i></i></div>
       <img src="images/accueil.webp" width="1440" height="820" alt="Écran de synthèse d'Alidade : parcours de démarrage en cinq étapes, phase du projet et liste des causes à traiter aujourd'hui">
@@ -153,7 +153,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="telecharger"><div class="wrap">
   <h2>Quatre façons de l'utiliser</h2>
-  <p class="intro">C'est la même console, en version 0.57.0, sous quatre formes. Choisissez selon votre poste et votre politique informatique.</p>
+  <p class="intro">C'est la même console, en version 0.58.0, sous quatre formes. Choisissez selon votre poste et votre politique informatique.</p>
   <div class="choix">
     <div class="carte">
       <h3>Dans le navigateur</h3>
@@ -163,7 +163,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="carte">
       <h3>Fichier HTML hors ligne</h3>
       <ul><li>Un seul fichier de 5 Mo, à garder sur votre poste ou sur un partage.</li><li>S'ouvre par double-clic, sans réseau ni installation.</li><li>Vos saisies restent dans le navigateur de ce poste.</li></ul>
-      <a class="btn" href="console/index.html" download="alidade-0.57.0.html" data-goatcounter-click="html-hors-ligne">Télécharger le fichier HTML</a>
+      <a class="btn" href="console/index.html" download="alidade-0.58.0.html" data-goatcounter-click="html-hors-ligne">Télécharger le fichier HTML</a>
     </div>
     <div class="carte">
       <h3>Dans Claude</h3>
@@ -173,7 +173,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="carte">
       <h3>Application Windows</h3>
       <ul><li>Windows 10 ou 11, 64 bits, installation pour l'utilisateur seul (pas de droits administrateur).</li><li>Projets enregistrés dans un fichier chiffré sur le poste.</li><li>Ouvre directement vos fichiers XER, XML et .mpp.</li></ul>
-      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.57.0/Alidade-0.57.0-installation.exe" data-goatcounter-click="installeur-windows">Télécharger l'installeur (0.57.0, 117 Mo)</a>
+      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.58.0/Alidade-0.58.0-installation.exe" data-goatcounter-click="installeur-windows">Télécharger l'installeur (0.58.0, 117 Mo)</a>
     </div>
   </div>
 
@@ -181,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div>
       <h3>Installer sous Windows</h3>
       <ol class="etapes">
-        <li>Téléchargez <strong>Alidade-0.57.0-installation.exe</strong>.</li>
+        <li>Téléchargez <strong>Alidade-0.58.0-installation.exe</strong>.</li>
         <li>Lancez-le. Windows affiche « Windows a protégé votre ordinateur ».</li>
         <li>Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</li>
         <li>Suivez l'assistant d'installation (le dossier est modifiable). Alidade s'ouvre sur le jeu d'exemple fictif : importez votre planning.</li>
@@ -190,8 +190,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div>
       <div class="alerte">
         <p><strong>Pourquoi cet avertissement ?</strong> L'installeur n'est pas encore signé par un certificat de signature de code. Windows SmartScreen avertit donc pour tout logiciel récent dont l'éditeur n'est pas encore reconnu. La signature au nom de J2 Global Partners est en cours de mise en place.</p>
-        <p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 (PowerShell : <code>Get-FileHash .\Alidade-0.57.0-installation.exe</code>) :</p>
-        <p class="empreinte" id="sha">B63FD53645A1CDA1345CF16594624885029EA3DECB7F98DB217AEB66CDDDBAC4</p>
+        <p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 (PowerShell : <code>Get-FileHash .\Alidade-0.58.0-installation.exe</code>) :</p>
+        <p class="empreinte" id="sha">2A068B38D436AEFF91FF9F32E9FF37D6F19964CAB36F94DB2823BD9B31C2487B</p>
       </div>
     </div>
   </div>
@@ -223,8 +223,13 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="nouveautes"><div class="wrap">
   <h2>Quoi de neuf</h2>
-  <p class="intro">Ce qui a changé depuis la version 0.51.0. Les versions 0.52.0, 0.54.0, 0.55.1, 0.55.2 et 0.56.0 n'ont pas eu d'installeur public : tout ce qu'elles apportent est dans la 0.57.0. La liste complète, version par version, est dans l'onglet Notice de la console.</p>
-  <details open><summary>0.57.0 · 17 décembre 2026 · tuyauterie, tests de boucle et zonage ATEX</summary><ul>
+  <p class="intro">Ce qui a changé depuis la version 0.51.0. Les versions 0.52.0, 0.54.0, 0.55.1, 0.55.2, 0.56.0 et 0.57.0 n'ont pas eu d'installeur public : tout ce qu'elles apportent est dans la 0.58.0. La liste complète, version par version, est dans l'onglet Notice de la console.</p>
+  <details open><summary>0.58.0 · 17 décembre 2026 · maquette sans codes d'activité et conflits d'emprise</summary><ul>
+    <li><strong>Règles de rattachement</strong> (onglet Maquette) : une maquette IFC qui ne porte aucun code d'activité se relie quand même au planning, par type, nom, zone, niveau, repère ou propriété des objets, vers des codes donnés ou par correspondance avec la zone, l'entreprise, le lot, le code ou le libellé des activités. Chaque règle dit combien d'objets elle rattache.</li>
+    <li><strong>Objets non liés</strong> : comptés par type et exportés dans un tableau CSV à compléter, que la console relit comme table de correspondance.</li>
+    <li><strong>Conflits d'emprise</strong> : deux activités différentes qui occupent le même volume pendant la même période, en liste, en couleur à la date affichée, avec un bouton « Voir » et un export CSV. Le volume est une boîte englobante : c'est une question à poser au planning, pas une interférence démontrée.</li>
+  </ul></details>
+  <details><summary>0.57.0 · 17 décembre 2026 · tuyauterie, tests de boucle et zonage ATEX</summary><ul>
     <li><strong>Soudures et dossiers d'épreuve</strong> (onglet Achèvement) : registre des soudures (isométrique, soudeur, contrôles non destructifs, traitement thermique) et des dossiers d'épreuve (système, lignes, pression, procès-verbal). Alertes : épreuve faite ou proche avec des soudures non acceptées, épreuve en retard, procès-verbal non signé, taux de réparation d'un soudeur au-delà de 5 %.</li>
     <li><strong>Avancement en pouces-diamètre</strong> au total et par système, courbe des pouces dus, soudés et acceptés, taux de contrôle réalisé face au taux exigé par classe de tuyauterie.</li>
     <li><strong>Lignes critiques en flexibilité</strong> (onglet Études) : ligne soudée, éprouvée ou remise avant que son calcul soit validé, efforts aux tubulures sans accord du fournisseur.</li>
@@ -282,7 +287,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div>© 2026 J2 Global Partners · Alidade 0.57.0</div>
+  <div>© 2026 J2 Global Partners · Alidade 0.58.0</div>
   <div><a href="conditions.html">Conditions d'utilisation</a> · <a href="console/MENTIONS-TIERCES.md">Mentions tierces</a> · <a href="https://open-meteo.com/">Données météo Open-Meteo (CC BY 4.0)</a></div>
 </div></footer>
 <script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{localStorage.setItem("amers.langue",JSON.stringify("fr"))}catch(e){}})}</script>
