@@ -109,10 +109,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a class="btn plein console" href="console/" data-goatcounter-click="console-en-ligne">Ouvrir la console en ligne</a>
     <a class="btn creux" href="#telecharger">Télécharger pour Windows</a>
   </div>
-  <small>Aussi en <a href="#telecharger" style="color:#fff">fichier HTML hors ligne et dans Claude</a> · gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.61.0 du 20 décembre 2026</small>
+  <small>Aussi en <a href="#telecharger" style="color:#fff">fichier HTML hors ligne et dans Claude</a> · gratuit · sans compte · votre planning ne quitte pas votre poste · version 0.119.0 du 1er janvier 2027</small>
   <div class="visee">
     <div class="fenetre"><div class="barre" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="images/accueil.webp" width="1440" height="820" alt="Écran de synthèse d'Alidade : parcours de démarrage en cinq étapes, phase du projet et liste des causes à traiter aujourd'hui">
+      <img src="images/accueil.webp" width="1440" height="820" alt="Écran de synthèse d'Alidade : une seule action à traiter, une marge négative, avec le geste qui la traite, puis la fin prévisionnelle, le coût final estimé, les risques majeurs et les décisions attendues">
     </div>
   </div>
 </div></section>
@@ -130,30 +130,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="fonctions"><div class="wrap">
   <h2>Un outil de planificateur, pensé pour le terrain</h2>
-  <p class="intro">Alidade ne remplace pas P6 ni MS Project. Il lit leur export et répond aux questions de la réunion du matin : la fin tient-elle, qu'est-ce qui est devenu critique, qu'est-ce qui bloque demain.</p>
+  <p class="intro">Alidade ne remplace pas P6 ni MS Project. Il lit leur export, ou un planning construit dans la console, et répond aux questions de la réunion du matin : la fin tient-elle, qu'est-ce qui est devenu critique, qu'est-ce qui bloque demain.</p>
   <div class="grille">
     <div class="carte"><h3>Fin et chemin critique</h3><p>Fin prévisionnelle contre la référence, activités critiques et quasi critiques, marges qui fondent d'une mise à jour à l'autre.</p></div>
-    <div class="carte"><h3>Santé du planning</h3><p>Contrôle façon DCMA : logique, contraintes, marges excessives, continuité du chemin critique, BEI et CPLI, avec la raison de chaque verdict.</p></div>
+    <div class="carte"><h3>Santé du planning</h3><p>Contrôle façon DCMA : logique, contraintes, marges excessives, continuité du chemin critique, BEI et CPLI, avec la raison de chaque verdict. Un axe sans registre de preuve est dit « Non mesuré », jamais vert.</p></div>
     <div class="carte"><h3>Chantier et sécurité</h3><p>Coactivité, permis de travail, préparation des démarrages, courbes en S par entreprise, registres tenus par chaque métier.</p></div>
     <div class="carte"><h3>Coûts et synthèse</h3><p>Budget, dépensé et prévision à terminaison par fournisseur, rapport mensuel de direction et version client contrôlée.</p></div>
+    <div class="carte"><h3>Contrats et achats</h3><p>Échéances de notification, métrés, factures et projets de courrier ; comparaison des offres, go / no-go et risque fournisseur.</p></div>
+    <div class="carte"><h3>Modifications de conception</h3><p>Origine, justification, coût et délai pour chaque lot touché, et effet sur la fin du projet.</p></div>
+    <div class="carte"><h3>Maquette 3D</h3><p>Le projet se monte dans la maquette IFC quand on fait défiler la ligne de temps du planning.</p></div>
+    <div class="carte"><h3>Retour d'expérience</h3><p>Les faits se relèvent au fil du projet ; vous retenez ceux qui comptent, avec une action et un propriétaire.</p></div>
   </div>
   <ul class="formats" aria-label="Formats lus">
     <li>Primavera P6 (XER)</li><li>MS Project (XML et .mpp)</li><li>Excel et CSV</li><li>Maquette IFC</li>
   </ul>
 
   <div class="duo">
-    <div class="txt"><h3>Le planning global en un écran</h3><p class="intro" style="margin:0">Une ligne par zone ou nœud WBS, la référence sous la prévision, la date d'état en pointillé. Un clic sur une barre ouvre le détail des activités.</p></div>
-    <img src="images/gantt.webp" width="1180" height="600" loading="lazy" alt="Gantt de synthèse : fin prévisionnelle en rouge à +38 h, avancement 68 %, six zones avec leur barre de référence">
+    <div class="txt"><h3>Le planning et ce qui est critique</h3><p class="intro" style="margin:0">Les activités par zone ou nœud WBS, la référence sous la prévision, les liens et la date d'état en pointillé. Un clic sur une activité ouvre son détail.</p></div>
+    <img src="images/gantt.webp" width="990" height="538" loading="lazy" alt="Gantt détaillé : activités de la colonne, des échangeurs et du four, avec leur référence, leurs liens et les activités quasi critiques en orange">
   </div>
   <div class="duo inv">
-    <div class="txt"><h3>Temps et finances, projet et fournisseurs</h3><p class="intro" style="margin:0">La courbe du budget, du dépensé et de la prévision à terminaison, puis la même lecture pour chaque fournisseur, avec l'écart et le CPI.</p></div>
-    <img src="images/couts.webp" width="1180" height="731" loading="lazy" alt="Courbe en S des coûts : budget, dépensé et prévision avec provisions, de fin novembre à mi-décembre">
+    <div class="txt"><h3>Les faits qui touchent le budget et la fin</h3><p class="intro" style="margin:0">Modifications, réclamations, écarts de métré et avenants réunis avec leur montant et leur engagement. La console dit lesquels manquent à l'estimation et si la provision les couvre. La même lecture existe pour les faits qui repoussent la fin.</p></div>
+    <img src="images/couts.webp" width="1180" height="620" loading="lazy" alt="Faits qui touchent le budget : montants décidés, en discussion, absents des coûts, provision restante, puis la liste des faits">
+  </div>
+  <div class="duo">
+    <div class="txt"><h3>Le chantier se monte dans la maquette</h3><p class="intro" style="margin:0">Faites défiler la ligne de temps : chaque objet apparaît avec l'activité qui le pose. Ce qui devrait déjà être posé reste en transparence.</p></div>
+    <img src="images/maquette.webp" width="1180" height="612" loading="lazy" alt="Maquette 3D d'une unité d'hydrotraitement fictive, colorée par l'avancement : terminé en vert, en retard en orange, critique en rouge">
   </div>
 </div></section>
 
 <section class="band" id="telecharger"><div class="wrap">
   <h2>Quatre façons de l'utiliser</h2>
-  <p class="intro">C'est la même console, en version 0.61.0, sous quatre formes. Choisissez selon votre poste et votre politique informatique.</p>
+  <p class="intro">C'est la même console, en version 0.119.0, sous quatre formes. Choisissez selon votre poste et votre politique informatique.</p>
   <div class="choix">
     <div class="carte">
       <h3>Dans le navigateur</h3>
@@ -162,8 +170,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </div>
     <div class="carte">
       <h3>Fichier HTML hors ligne</h3>
-      <ul><li>Un seul fichier de 5 Mo, à garder sur votre poste ou sur un partage.</li><li>S'ouvre par double-clic, sans réseau ni installation.</li><li>Vos saisies restent dans le navigateur de ce poste.</li></ul>
-      <a class="btn" href="console/index.html" download="alidade-0.61.0.html" data-goatcounter-click="html-hors-ligne">Télécharger le fichier HTML</a>
+      <ul><li>Un seul fichier de 8 Mo, à garder sur votre poste ou sur un partage.</li><li>S'ouvre par double-clic, sans réseau ni installation.</li><li>Vos saisies restent dans le navigateur de ce poste.</li></ul>
+      <a class="btn" href="console/index.html" download="alidade-0.119.0.html" data-goatcounter-click="html-hors-ligne">Télécharger le fichier HTML</a>
     </div>
     <div class="carte">
       <h3>Dans Claude</h3>
@@ -173,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="carte">
       <h3>Application Windows</h3>
       <ul><li>Windows 10 ou 11, 64 bits, installation pour l'utilisateur seul (pas de droits administrateur).</li><li>Projets enregistrés dans un fichier chiffré sur le poste.</li><li>Ouvre directement vos fichiers XER, XML et .mpp.</li></ul>
-      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.61.0/Alidade-0.61.0-installation.exe" data-goatcounter-click="installeur-windows">Télécharger l'installeur (0.61.0, 117 Mo)</a>
+      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.119.0/Alidade-0.119.0-installation.exe" data-goatcounter-click="installeur-windows">Télécharger l'installeur (0.119.0, 118 Mo)</a>
     </div>
   </div>
 
@@ -181,17 +189,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div>
       <h3>Installer sous Windows</h3>
       <ol class="etapes">
-        <li>Téléchargez <strong>Alidade-0.61.0-installation.exe</strong>.</li>
-        <li>Lancez-le. Windows affiche « Windows a protégé votre ordinateur ».</li>
-        <li>Cliquez sur « Informations complémentaires », puis sur « Exécuter quand même ».</li>
+        <li>Téléchargez <strong>Alidade-0.119.0-installation.exe</strong>.</li>
+        <li>Lancez-le. Windows peut afficher « Windows a protégé votre ordinateur » : cliquez alors sur « Informations complémentaires ».</li>
+        <li>Vérifiez que l'éditeur affiché est <strong>J2 GLOBAL PARTNERS</strong>, puis cliquez sur « Exécuter quand même ».</li>
         <li>Suivez l'assistant d'installation (le dossier est modifiable). Alidade s'ouvre sur le jeu d'exemple fictif : importez votre planning.</li>
       </ol>
     </div>
     <div>
       <div class="alerte">
-        <p><strong>Pourquoi cet avertissement ?</strong> L'installeur n'est pas encore signé par un certificat de signature de code. Windows SmartScreen avertit donc pour tout logiciel récent dont l'éditeur n'est pas encore reconnu. La signature au nom de J2 Global Partners est en cours de mise en place.</p>
-        <p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 (PowerShell : <code>Get-FileHash .\Alidade-0.61.0-installation.exe</code>) :</p>
-        <p class="empreinte" id="sha">C3629F29A10C45627FC2E002F5D61B1C6DE80B755A9014745E8AA466DD77891F</p>
+        <p><strong>Un installeur signé.</strong> Depuis cette version, l'installeur et l'application portent la signature numérique de J2 GLOBAL PARTNERS. Windows SmartScreen peut encore avertir au début : il attend qu'un éditeur nouveau soit assez connu. Si l'éditeur affiché est « inconnu », n'installez pas le fichier et téléchargez-le de nouveau ici.</p>
+        <p>Pour vérifier que le fichier est intact, comparez son empreinte SHA-256 (PowerShell : <code>Get-FileHash .\Alidade-0.119.0-installation.exe</code>) :</p>
+        <p class="empreinte" id="sha">B939A3C0511B060D0F19C8768E6A2AB296EC776FABDF164FA09941A5D7B082D7</p>
       </div>
     </div>
   </div>
@@ -223,8 +231,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="nouveautes"><div class="wrap">
   <h2>Quoi de neuf</h2>
-  <p class="intro">Ce qui a changé depuis la version 0.51.0. Les versions 0.52.0, 0.54.0, 0.55.1, 0.55.2, 0.56.0, 0.57.0, 0.59.0, 0.59.1 et 0.60.0 n'ont pas eu d'installeur public : tout ce qu'elles apportent est dans la 0.61.0. La liste complète, version par version, est dans l'onglet Notice de la console.</p>
-  <details open><summary>0.61.0 · 20 décembre 2026 · montant sur la carte, prêt à démarrer, rapport reçu en texte</summary><ul>
+  <p class="intro">Ce qui a changé depuis la version 0.51.0. Les versions publiées ici sont la 0.53.0, la 0.55.0, la 0.58.0, la 0.61.0 et la 0.119.0 ; ce qu'ont apporté les versions intermédiaires est compris dans la suivante. La liste complète, version par version, est dans l'onglet Notice de la console.</p>
+  <details open><summary>0.119.0 · 1er janvier 2027 · contrats, achats, modifications et maquette dans le temps</summary><ul>
+    <li><strong>Une action à la fois</strong> : chaque onglet s'ouvre sur l'alerte la plus importante et le geste qui la traite, puis quatre chiffres. Le détail suit, replié.</li>
+    <li><strong>Faits qui touchent le planning et le budget</strong> : retards, événements, modifications, réclamations et décisions en attente sont réunis avec leur effet approché sur la fin, leur montant et leur état au contrat.</li>
+    <li><strong>Contrats</strong> : frise des obligations et des échéances, métrés, suivi des factures et des retenues, projets de courrier en français et en anglais. Alidade n'envoie rien ; une personne relit et signe.</li>
+    <li><strong>Achats et Bid</strong> : plan d'achats calé sur le besoin sur site, exigences éliminatoires, notes pondérées, risque fournisseur et avis go, go sous conditions ou no-go. La décision reste la vôtre.</li>
+    <li><strong>Modifications de conception</strong> : origine, justification, coût, délai et avenant pour chaque lot touché. Bases de conception, revues, études spéciales et sol ont aussi leur registre.</li>
+    <li><strong>Construire un planning</strong> dans Alidade : activités, liens, calendriers, ressources, nivellement proposé. Export vers Primavera P6 (XER) et MS Project (XML). L'ouverture de ces fichiers dans P6 et MS Project n'a pas encore été vérifiée : essayez sur un planning court.</li>
+    <li><strong>Maquette</strong> : le projet se monte avec la ligne de temps. La maquette se dessine aussi dans la console, s'exporte en IFC4 et se compare à un relevé scanner (PLY ou LAS).</li>
+    <li><strong>Retour d'expérience</strong> : les faits se relèvent seuls dans les registres ; vous retenez ou écartez chacun, et le bilan se lit à tout moment.</li>
+    <li><strong>Un vert se prouve</strong> : un axe sans registre de preuve est « Non mesuré », et une fin ou un coût non démontrés ne s'affichent plus en vert.</li>
+    <li><strong>Et aussi</strong> : portefeuille de projets, schémas PFD et P&amp;ID, liste maîtresse des documents, sous-systèmes et transferts, notes de terrain sur téléphone, exploitation et maintenance, lecture des comptes rendus de réunion.</li>
+    <li><strong>Vos données</strong> : elles sont maintenant gardées dans une base du navigateur, sur votre poste, et le dernier projet se rouvre seul. Ce que vous aviez saisi dans une version précédente est repris à la première ouverture. Avant de remplacer le fichier HTML ou l'application Windows, exportez par prudence une sauvegarde depuis l'onglet Données.</li>
+  </ul></details>
+  <details><summary>0.61.0 · 20 décembre 2026 · montant sur la carte, prêt à démarrer, rapport reçu en texte</summary><ul>
     <li><strong>Exposition en montant sur la carte 5 × 5</strong> (Gouvernance et risques) : chaque case affiche, sous le nombre de risques, ce qu'ils pèsent (probabilité × impact en coût). Une case ouverte trie ses risques du plus gros montant au plus petit.</li>
     <li><strong>Prêt à démarrer</strong> (onglet Maquette) : pour les activités qui démarrent dans les semaines à venir, ce que la maquette du projet en dit : prêt, lien à confirmer, sans objet lié ou hors maquette, avec une alerte au pilotage.</li>
     <li><strong>Rapport reçu en texte</strong> (Préparation, Rapport du jour) : un compte rendu d'entreprise ou un courriel se colle ; la console propose les lignes d'avancement avec la phrase qui les porte, puis le rapport part dans la boîte « à valider » au nom de son auteur. Rien n'entre dans l'avancement sans acceptation.</li>
@@ -282,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="questions"><div class="wrap">
   <h2>Questions fréquentes</h2>
-  <details><summary>Mon planning est-il envoyé quelque part ?</summary><p>Non. Tout se calcule sur votre poste, dans la page ou l'application. Le seul appel réseau est la prévision météo de la vue du jour (service Open-Meteo), que vous déclenchez et à laquelle seules les coordonnées du site sont envoyées.</p></details>
+  <details><summary>Mon planning est-il envoyé quelque part ?</summary><p>Non. Tout se calcule sur votre poste, dans la page ou l'application. Le seul appel réseau est la prévision météo de la vue du jour (service Open-Meteo), que vous déclenchez et à laquelle seules les coordonnées du site sont envoyées. Dans la version ouverte dans Claude, l'assistant est coupé par défaut : rien ne part vers Claude tant que vous ne l'avez pas activé.</p></details>
   <details><summary>Quels plannings sont lus ?</summary><p>Les exports XER de Primavera P6, les XML de MS Project, les fichiers .mpp de MS Project 2010 à 365 en lecture partielle, et les tableaux Excel ou CSV. L'onglet Données dit quelle part du fichier a été comprise.</p></details>
   <details><summary>Est-ce vraiment gratuit ?</summary><p>Oui, y compris pour un usage professionnel au sein de votre organisation. Les conditions sont sur la page <a href="conditions.html">Conditions d'utilisation</a>.</p></details>
   <details><summary>Où est la notice ?</summary><p>Dans la console, onglet Notice, aussi ouvert directement par <a href="console/#notice">ce lien</a>. Vous pouvez aussi la lire ici en <a href="notice.html">version page</a>.</p></details>
@@ -302,10 +323,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div>© 2026 J2 Global Partners · Alidade 0.61.0</div>
+  <div>© 2026 J2 Global Partners · Alidade 0.119.0</div>
   <div><a href="conditions.html">Conditions d'utilisation</a> · <a href="console/MENTIONS-TIERCES.md">Mentions tierces</a> · <a href="https://open-meteo.com/">Données météo Open-Meteo (CC BY 4.0)</a></div>
 </div></footer>
-<script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{localStorage.setItem("amers.langue",JSON.stringify("fr"))}catch(e){}})}</script>
+<script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{const l=JSON.stringify("fr"),k="alidade.base.filet";localStorage.setItem("amers.langue",l);let o={};try{const v=JSON.parse(localStorage.getItem(k));if(v&&typeof v=="object"&&!Array.isArray(v))o=v}catch(e){}o["amers.langue"]=l;localStorage.setItem(k,JSON.stringify(o))}catch(e){}})}</script>
 <script data-goatcounter="https://alidade-j2gp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

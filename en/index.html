@@ -109,10 +109,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <a class="btn plein console" href="../console/" data-goatcounter-click="en-console-en-ligne">Open the online console</a>
     <a class="btn creux" href="#telecharger">Download for Windows</a>
   </div>
-  <small>Also as an <a href="#telecharger" style="color:#fff">offline HTML file and in Claude</a> · free · no account · your schedule never leaves your computer · version 0.61.0, 20 December 2026</small>
+  <small>Also as an <a href="#telecharger" style="color:#fff">offline HTML file and in Claude</a> · free · no account · your schedule never leaves your computer · version 0.119.0, 1 January 2027</small>
   <div class="visee">
     <div class="fenetre"><div class="barre" aria-hidden="true"><i></i><i></i><i></i></div>
-      <img src="../images/en/accueil.webp" width="1440" height="820" alt="Alidade summary screen: five-step getting-started path, project phase and key indicators">
+      <img src="../images/en/accueil.webp" width="1440" height="820" alt="Alidade summary screen: one action to handle, a negative float, with the step that handles it, then forecast finish, estimated final cost, major risks and pending decisions">
     </div>
   </div>
 </div></section>
@@ -130,30 +130,38 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="fonctions"><div class="wrap">
   <h2>A planner's tool, built for the field</h2>
-  <p class="intro">Alidade does not replace P6 or MS Project. It reads their export and answers the questions of the morning meeting: will the finish hold, what has turned critical, what is blocking tomorrow.</p>
+  <p class="intro">Alidade does not replace P6 or MS Project. It reads their export, or a schedule built in the console, and answers the questions of the morning meeting: will the finish hold, what has turned critical, what is blocking tomorrow.</p>
   <div class="grille">
     <div class="carte"><h3>Finish and critical path</h3><p>Forecast finish against the baseline, critical and near-critical activities, float eroding from one update to the next.</p></div>
-    <div class="carte"><h3>Schedule health</h3><p>DCMA-style check: logic, constraints, high float, critical path continuity, BEI and CPLI, with the reason for each verdict.</p></div>
+    <div class="carte"><h3>Schedule health</h3><p>DCMA-style check: logic, constraints, high float, critical path continuity, BEI and CPLI, with the reason for each verdict. An axis with no supporting register is “Not measured”, never green.</p></div>
     <div class="carte"><h3>Site and safety</h3><p>Simultaneous operations, work permits, start readiness, S-curves per contractor, registers kept by each discipline.</p></div>
     <div class="carte"><h3>Costs and reporting</h3><p>Budget, actual cost and estimate at completion per supplier, monthly management report and a checked client version.</p></div>
+    <div class="carte"><h3>Contracts and procurement</h3><p>Notice due dates, quantities, invoices and draft letters; bid comparison, go / no-go and supplier risk.</p></div>
+    <div class="carte"><h3>Design changes</h3><p>Origin, justification, cost and time for each package affected, and the effect on project finish.</p></div>
+    <div class="carte"><h3>3D model</h3><p>The project builds itself in the IFC model as you scroll the schedule timeline.</p></div>
+    <div class="carte"><h3>Lessons learned</h3><p>Facts are collected as the project runs; you keep the ones that matter, with an action and an owner.</p></div>
   </div>
   <ul class="formats" aria-label="Formats read">
     <li>Primavera P6 (XER)</li><li>MS Project (XML and .mpp)</li><li>Excel and CSV</li><li>IFC model</li>
   </ul>
 
   <div class="duo">
-    <div class="txt"><h3>The whole schedule on one screen</h3><p class="intro" style="margin:0">One row per area or WBS node, the baseline under the forecast, the data date as a dotted line. Click a bar to open its activities.</p></div>
-    <img src="../images/en/gantt.webp" width="1148" height="594" loading="lazy" alt="Summary Gantt: forecast finish in red at +38 h, progress 68 %, six areas with their baseline bars">
+    <div class="txt"><h3>The schedule and what is critical</h3><p class="intro" style="margin:0">Activities by area or WBS node, the baseline under the forecast, the links, and the data date as a dotted line. Click an activity to open its details.</p></div>
+    <img src="../images/en/gantt.webp" width="990" height="538" loading="lazy" alt="Detailed Gantt: column, exchanger and furnace activities with their baseline, links and near-critical activities in orange">
   </div>
   <div class="duo inv">
-    <div class="txt"><h3>S-curves by contractor</h3><p class="intro" style="margin:0">Baseline, earned and forecast progress for each contractor, weighted by budgeted hours, the most behind first. Budget, actual cost and estimate at completion per supplier are in the Costs tab.</p></div>
-    <img src="../images/en/couts.webp" width="1180" height="700" loading="lazy" alt="S-curves by contractor: baseline, earned and forecast progress, E&amp;I technicians 47 points behind">
+    <div class="txt"><h3>The facts that move the budget and the finish</h3><p class="intro" style="margin:0">Changes, claims, quantity differences and amendments brought together with their amount and commitment. The console says which are missing from the estimate and whether the contingency covers them. The same view exists for the facts that move the finish date.</p></div>
+    <img src="../images/en/couts.webp" width="1180" height="188" loading="lazy" alt="Facts that affect the budget: amounts decided, under discussion, missing from costs, and contingency left">
+  </div>
+  <div class="duo">
+    <div class="txt"><h3>The site builds itself in the model</h3><p class="intro" style="margin:0">Scroll the timeline: each object appears with the activity that installs it. What should already be in place stays transparent.</p></div>
+    <img src="../images/en/maquette.webp" width="1180" height="612" loading="lazy" alt="3D model of a fictitious hydrotreating unit coloured by progress: completed in green, late in orange, critical in red">
   </div>
 </div></section>
 
 <section class="band" id="telecharger"><div class="wrap">
   <h2>Four ways to use it</h2>
-  <p class="intro">The same console, version 0.61.0, in four forms. Choose according to your computer and your IT policy.</p>
+  <p class="intro">The same console, version 0.119.0, in four forms. Choose according to your computer and your IT policy.</p>
   <div class="choix">
     <div class="carte">
       <h3>In the browser</h3>
@@ -162,8 +170,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     </div>
     <div class="carte">
       <h3>Offline HTML file</h3>
-      <ul><li>A single 5 MB file to keep on your computer or a shared drive.</li><li>Opens with a double-click, no network, no installation.</li><li>What you enter stays in this computer's browser.</li></ul>
-      <a class="btn" href="../console/index.html" download="alidade-0.61.0.html" data-goatcounter-click="en-html-hors-ligne">Download the HTML file</a>
+      <ul><li>A single 8 MB file to keep on your computer or a shared drive.</li><li>Opens with a double-click, no network, no installation.</li><li>What you enter stays in this computer's browser.</li></ul>
+      <a class="btn" href="../console/index.html" download="alidade-0.119.0.html" data-goatcounter-click="en-html-hors-ligne">Download the HTML file</a>
     </div>
     <div class="carte">
       <h3>In Claude</h3>
@@ -173,7 +181,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div class="carte">
       <h3>Windows application</h3>
       <ul><li>Windows 10 or 11, 64-bit, installs for the current user only (no admin rights needed).</li><li>Projects saved in an encrypted file on the computer.</li><li>Opens your XER, XML and .mpp files directly.</li></ul>
-      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.61.0/Alidade-0.61.0-installation.exe" data-goatcounter-click="en-installeur-windows">Download the installer (0.61.0, 117 MB)</a>
+      <a class="btn" href="https://github.com/j2globalpartners/alidade-telechargement/releases/download/v0.119.0/Alidade-0.119.0-installation.exe" data-goatcounter-click="en-installeur-windows">Download the installer (0.119.0, 118 MB)</a>
     </div>
   </div>
 
@@ -181,17 +189,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <div>
       <h3>Installing on Windows</h3>
       <ol class="etapes">
-        <li>Download <strong>Alidade-0.61.0-installation.exe</strong>.</li>
-        <li>Run it. Windows shows “Windows protected your PC”.</li>
-        <li>Click “More info”, then “Run anyway”.</li>
+        <li>Download <strong>Alidade-0.119.0-installation.exe</strong>.</li>
+        <li>Run it. Windows may show “Windows protected your PC”: if so, click “More info”.</li>
+        <li>Check that the publisher shown is <strong>J2 GLOBAL PARTNERS</strong>, then click “Run anyway”.</li>
         <li>Follow the setup wizard (in French; you can change the folder). Alidade opens on the fictitious sample: import your schedule, and switch the interface to English with the “Français / English” button.</li>
       </ol>
     </div>
     <div>
       <div class="alerte">
-        <p><strong>Why this warning?</strong> The installer is not yet signed with a code-signing certificate, so Windows SmartScreen warns about any new software whose publisher it does not yet recognise. Signing in the name of J2 Global Partners is being set up.</p>
-        <p>To check the file is intact, compare its SHA-256 hash (PowerShell: <code>Get-FileHash .\Alidade-0.61.0-installation.exe</code>):</p>
-        <p class="empreinte" id="sha">C3629F29A10C45627FC2E002F5D61B1C6DE80B755A9014745E8AA466DD77891F</p>
+        <p><strong>A signed installer.</strong> From this version on, the installer and the application carry the digital signature of J2 GLOBAL PARTNERS. Windows SmartScreen may still warn at first: it waits until a new publisher is well enough known. If the publisher shown is “Unknown”, do not install the file and download it again from here.</p>
+        <p>To check the file is intact, compare its SHA-256 hash (PowerShell: <code>Get-FileHash .\Alidade-0.119.0-installation.exe</code>):</p>
+        <p class="empreinte" id="sha">B939A3C0511B060D0F19C8768E6A2AB296EC776FABDF164FA09941A5D7B082D7</p>
       </div>
     </div>
   </div>
@@ -223,8 +231,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band" id="nouveautes"><div class="wrap">
   <h2>What's new</h2>
-  <p class="intro">What changed since version 0.51.0. Versions 0.52.0, 0.54.0, 0.55.1, 0.55.2, 0.56.0, 0.57.0, 0.59.0, 0.59.1 and 0.60.0 had no public installer: everything they bring is in 0.61.0. The full list, version by version, is in the console's Notice tab.</p>
-  <details open><summary>0.61.0 · 20 December 2026 · amount on the heat map, ready to start, report received as text</summary><ul>
+  <p class="intro">What changed since version 0.51.0. The versions published here are 0.53.0, 0.55.0, 0.58.0, 0.61.0 and 0.119.0; whatever the versions in between brought is included in the next one. The full list, version by version, is in the console's Notice tab.</p>
+  <details open><summary>0.119.0 · 1 January 2027 · contracts, procurement, design changes and a model that builds over time</summary><ul>
+    <li><strong>One action at a time</strong>: each tab opens on the most important alert and the step that handles it, then four figures. The detail follows, collapsed.</li>
+    <li><strong>Facts that affect the schedule and the budget</strong>: delays, events, changes, claims and pending decisions brought together with their approximate effect on the finish, their amount and their contract status.</li>
+    <li><strong>Contracts</strong>: timeline of obligations and due dates, quantities, invoice and retention tracking, draft letters in French and English. Alidade sends nothing; a person reviews and signs.</li>
+    <li><strong>Procurement and Bid</strong>: procurement plan driven by the required-on-site date, knockout requirements, weighted scores, supplier risk, and a go, conditional go or no-go opinion. The decision remains yours.</li>
+    <li><strong>Design changes</strong>: origin, justification, cost, time and amendment for each package affected. Design bases, reviews, special studies and ground also have their registers.</li>
+    <li><strong>Build a schedule</strong> in Alidade: activities, links, calendars, resources, proposed levelling. Export to Primavera P6 (XER) and MS Project (XML). Opening these files in P6 and MS Project has not been checked yet: try it on a short schedule.</li>
+    <li><strong>Model</strong>: the project builds itself along the timeline. You can also draw the model in the console, export it to IFC4 and compare it with a scanner survey (PLY or LAS).</li>
+    <li><strong>Lessons learned</strong>: facts are collected from the registers on their own; you keep or dismiss each one, and the summary can be read at any time.</li>
+    <li><strong>Green has to be proven</strong>: an axis with no supporting register is “Not measured”, and a finish or cost that is not demonstrated no longer shows green.</li>
+    <li><strong>And also</strong>: project portfolio, PFD and P&amp;ID diagrams, master document list, subsystems and handovers, field notes on a phone, operation and maintenance, reading of meeting minutes.</li>
+    <li><strong>Your data</strong>: it is now kept in a browser database on your computer, and the last project reopens by itself. What you entered in an earlier version is carried over the first time you open this one. Before replacing the HTML file or the Windows application, export a backup from the Data tab to be safe.</li>
+  </ul></details>
+  <details><summary>0.61.0 · 20 December 2026 · amount on the heat map, ready to start, report received as text</summary><ul>
     <li><strong>Exposure amount on the 5 × 5 heat map</strong> (Governance and risks): each cell shows, under the number of risks, what they weigh (probability × cost impact). An opened cell sorts its risks from the largest amount down.</li>
     <li><strong>Ready to start</strong> (Model tab): for activities starting in the coming weeks, what the project model says about them: ready, link to confirm, no linked object or outside the model, with an alert in the control view.</li>
     <li><strong>Report received as text</strong> (Preparation, Daily report): paste a contractor's report or an email; the console proposes progress lines with the sentence behind each, then the report goes to the "to validate" box under its author's name. Nothing enters progress without acceptance.</li>
@@ -282,7 +303,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 
 <section class="band alt" id="questions"><div class="wrap">
   <h2>Frequently asked questions</h2>
-  <details><summary>Is my schedule sent anywhere?</summary><p>No. Everything is computed on your computer, in the page or the application. The only network call is the weather forecast in the day view (Open-Meteo service), which you trigger and which receives only the site coordinates.</p></details>
+  <details><summary>Is my schedule sent anywhere?</summary><p>No. Everything is computed on your computer, in the page or the application. The only network call is the weather forecast in the day view (Open-Meteo service), which you trigger and which receives only the site coordinates. In the version opened in Claude, the assistant is off by default: nothing goes to Claude until you turn it on.</p></details>
   <details><summary>Which schedules can it read?</summary><p>Primavera P6 XER exports, MS Project XML, MS Project 2010 to 365 .mpp files (partial reading), and Excel or CSV tables. The Data tab says what share of the file was understood.</p></details>
   <details><summary>Is it really free?</summary><p>Yes, including for professional use within your organisation. See the <a href="../conditions.html">terms of use</a> (in French, the only binding version; draft under legal review).</p></details>
   <details><summary>Where is the user guide?</summary><p>In the console, Guide tab, once the interface is in English. You can also read it here as a <a href="user-guide.html">web page</a>.</p></details>
@@ -302,10 +323,10 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 </div></section>
 
 <footer class="band"><div class="wrap">
-  <div>© 2026 J2 Global Partners · Alidade 0.61.0</div>
+  <div>© 2026 J2 Global Partners · Alidade 0.119.0</div>
   <div><a href="../conditions.html">Terms of use (French)</a> · <a href="../console/MENTIONS-TIERCES.md">Third-party notices</a> · <a href="https://open-meteo.com/">Weather data Open-Meteo (CC BY 4.0)</a></div>
 </div></footer>
-<script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{localStorage.setItem("amers.langue",JSON.stringify("en"))}catch(e){}})}</script>
+<script>{for(const a of document.querySelectorAll("a.console"))a.addEventListener("click",()=>{try{const l=JSON.stringify("en"),k="alidade.base.filet";localStorage.setItem("amers.langue",l);let o={};try{const v=JSON.parse(localStorage.getItem(k));if(v&&typeof v=="object"&&!Array.isArray(v))o=v}catch(e){}o["amers.langue"]=l;localStorage.setItem(k,JSON.stringify(o))}catch(e){}})}</script>
 <script data-goatcounter="https://alidade-j2gp.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
